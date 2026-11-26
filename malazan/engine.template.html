@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="An interactive reader’s guide to Steven Erikson’s Malazan Book of the Fallen — a map of the saga, characters, chapter-by-chapter notes in two modes, and the world of the Malazan Empire.">
-<title>The Book of the Fallen — a reader’s guide</title>
+<meta name="description" content="__DESCRIPTION__">
+<title>__PAGE_TITLE__</title>
 <style>
   /* ===== Tokens: light "parchment" and dark "campfire" ===== */
   :root{
@@ -166,6 +166,9 @@
     min-width:22px; height:22px; padding:0 4px; border:1px solid #ffedc8; border-radius:20px;
     background:#263d3c; color:#fff3d8; box-shadow:0 1px 5px #131d1b99; font:700 10px var(--ui);
     font-variant-numeric:tabular-nums; cursor:pointer}
+  .map-pin[data-label]::after{content:attr(data-label);position:absolute;top:calc(100% + 5px);
+    width:max-content;max-width:clamp(76px,15vw,160px);padding:2px 5px;border-radius:4px;
+    color:#fcf1d6;background:#10202de8;font:600 clamp(10px,1.2vw,15px)/1.2 var(--ui);text-align:center}
   .map-pin.here,.map-pin:hover,.map-pin:focus-visible{z-index:2; background:var(--route-color,#a94336)}
   .map-pin.selected,.map-pin:focus-visible{outline:2px solid #ffedc8; outline-offset:2px}
   @media(max-width:560px){
@@ -431,10 +434,10 @@
   <header class="top">
     <div class="top-in">
       <div class="brand">
-        <svg class="crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20h16M6 20V9l6-4 6 4v11M9.5 20v-5h5v5" stroke-linejoin="round"/><path d="M15.6 4.2a5.4 5.4 0 0 1-4.9 7.9 5.4 5.4 0 0 0 7.2-7.2 5.4 5.4 0 0 0-2.3-.7z" fill="currentColor" stroke="none"/><path d="M12 2v2M19 8h2" stroke-linecap="round"/></svg>
+        __CREST__
         <div>
-          <h1 data-i18n="brand_title">The Book of the Fallen</h1>
-          <p data-i18n="brand_sub">A reader’s guide to Steven Erikson’s Malazan Book of the Fallen</p>
+          <h1 data-i18n="brand_title">__EN_BRAND_TITLE__</h1>
+          <p data-i18n="brand_sub">__EN_BRAND_SUB__</p>
         </div>
       </div>
       <a class="saga-link" href="../index.html" data-i18n="guide_home">Book Guide</a>
@@ -480,7 +483,7 @@
     <!-- MAPA -->
     <section class="view on" id="view-mapa">
       <div class="map-heading">
-        <h2 data-i18n="map_title">The Malazan world</h2>
+        <h2 data-i18n="map_title">__EN_MAP_TITLE__</h2>
         <div class="map-legend">
           <span id="mapActiveKey" hidden><i aria-hidden="true"></i><b data-i18n="map_current">This volume</b></span>
           <span class="past" id="mapPastKey" hidden><i aria-hidden="true"></i><b data-i18n="map_earlier">Earlier volumes</b></span>
@@ -488,7 +491,7 @@
       </div>
       <div class="map-viewport" id="mapVp">
         <div class="map-stage" id="mapStage">
-          <img class="map-img" id="mapImg" src="__MAP_DATA_URI__" data-src-cs="__MAP_CS_DATA_URI__" data-world-en="__WORLD_DATA_URI__" data-world-cs="__WORLD_CS_DATA_URI__" alt="Map of the Malazan world" draggable="false">
+          <img class="map-img" id="mapImg" src="__MAP_DATA_URI__" data-src-cs="__MAP_CS_DATA_URI__" data-world-en="__WORLD_DATA_URI__" data-world-cs="__WORLD_CS_DATA_URI__" alt="__MAP_ALT__" draggable="false">
           <svg class="route" id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
           <div id="pinLayer"></div>
         </div>
@@ -619,32 +622,7 @@
   // ===== Character diary: what they went through, by chapter (gi) + a question to ponder =====
 
   // ===== data: World (lore) =====
-  var RACES=[
-    {ic:'malazan',vol:1,min:1,title:L('Malazans','Malažané'),text:L('The empire founded on Malaz Island brings many peoples under a single banner. Its armies recruit from across its provinces.', 'Říše založená na ostrově Malaz sdružuje pod jednou zástavou mnoho národů. Její armády verbují vojáky z různých provincií.')},
-    {ic:'tiste',vol:1,min:1,title:L('Tiste Andii','Tiste Andii'),text:L('A long-lived people associated with Darkness. Anomander Rake leads the Andii who live in Moon’s Spawn.', 'Dlouhověký národ spjatý s temnotou. Tiste Andii, kteří žijí na Měsíčním Kameni, vede Anomander Dlouhý vlas.')},
-    {ic:'jaghut',vol:1,min:1,title:L('Jaghut','Jaghuti'),text:L('An ancient, mostly solitary people with an affinity for ice magic. The Imass have hunted them since long before the empire was founded.', 'Dávný, převážně samotářský národ spjatý s ledovou magií. Imassové je pronásledují už z dob dávno před vznikem říše.')},
-    {ic:'imass',vol:1,min:1,title:L('T’lan Imass','T’lan Imass'),text:L('Imass who became undead through the Ritual of Tellann to continue their war against the Jaghut.', 'Imassové, kteří se tellannským rituálem proměnili v nemrtvé, aby mohli pokračovat ve válce s Jaghuty.')},
-    {ic:'soletaken',vol:2,min:2,title:L('Soletaken and D’ivers','Převtělenci a D’ivers'),text:L('A Soletaken can take a single alternate form. A D’ivers can become several bodies at once.', 'Převtělenec na sebe bere jednu jinou podobu. D’ivers se může proměnit v několik těl najednou.')},
-    {ic:'kchain',vol:3,min:1,title:L('K’Chain Che’Malle','K’Chain Che’Malle'),text:L('An ancient reptilian people. Their ruins and unusual weapons hint at a civilisation that predates the Malazan Empire by ages.', 'Dávný plazí národ. Jeho ruiny a neobvyklé zbraně jsou pozůstatky civilizace mnohem starší než Malazská říše.')},
-    {ic:'tiste',vol:4,min:3,title:L('Tiste Edur and Tiste Liosan','Tiste Edur a Tiste Liosan'),text:L('The Edur are associated with Shadow and Kurald Emurlahn. The Liosan are associated with Light and Kurald Thyrllan.', 'Tiste Edur jsou spjati se stínem a Kurald Emurlahn. Tiste Liosan jsou spjati se světlem a Kurald Thyrllan.')},
-    {ic:'forkrul',vol:4,min:1,title:L('Forkrul Assail','Forkrul Assail'),text:L('An ancient people with unusually jointed limbs. One of them confronts Karsa during his journey through the lowlands.', 'Dávný národ s nezvykle členěnými končetinami. S jednou z nich se Karsa střetne při své cestě nížinami.')}
-  ];
-  var TL=[
-    [L('Before Laseen','Před nástupem Laseen'),L('The founding of the empire','Založení říše'),L('Kellanved and Dancer build the Malazan Empire from Malaz Island. Its conquests extend across Quon Tali, then overseas.', 'Kellanved s Tanečníkem budují Malazskou říši z ostrova Malaz. Její výboje postupují přes Quon Tali a pak i za moře.')],
-    [L('Prologue','Prolog'),L('Surly and the Claw','Mrzena a Spár'),L('With the Emperor away, Surly takes the name Laseen. At Mock’s Hold, the young Ganoes Paran speaks with Whiskeyjack.', 'Za císařovy nepřítomnosti přijme Mrzena jméno Laseen. Na Posměvákově tvrzi se mladý Ganoes Paran setká s Whiskeyjackem.')],
-    [L('Under Laseen','Za vlády Laseen'),L('The siege of Pale','Obléhání Dřevnova'),L('The campaign on Genabackis is still in progress. Moon’s Spawn stands with Pale against the Malazan Second Army.', 'Tažení na Genabakis stále pokračuje. Měsíční Kámen stojí po boku Dřevnova proti malazské 2. armádě.')]
-  ];
-  var LORE=[
-    {ic:'deck',vol:1,min:1,title:L('The Deck of Dragons','Balíček draků'),text:L('Readers interpret the cards and their positions to recognise the powers involved in events. Many cards belong to a High House; others stand outside the Houses.', 'Vykladači z karet a jejich postavení vyčítají, které mocnosti zasahují do událostí. Mnoho karet náleží k některému z Vysokých domů, jiné stojí mimo ně.')},
-    {ic:'warren',vol:1,min:1,title:L('Warrens','Chodby'),text:L('Mages draw power from Warrens. They can also open passages into these realms and use them to travel.', 'Mágové čerpají moc z chodeb. Do těchto říší mohou také otevřít průchod a cestovat jimi.')},
-    {ic:'flame',vol:1,min:1,title:L('The Bridgeburners','Paliči mostů'),text:L('An elite unit in Dujek Onearm’s army. Heavy losses in the siege tunnels at Pale leave only a handful of squads.', 'Elitní jednotka v armádě Dujeka Jednorukého. Po těžkých ztrátách v obléhacích tunelech u Dřevnova zůstane jen několik družstev.')},
-    {ic:'mask',vol:1,min:1,title:L('The Claw','Spár'),text:L('The imperial network of spies and assassins that Surly built before she became Empress Laseen.', 'Říšská síť špehů a asasínů, kterou Mrzena vybudovala, než se stala císařovnou Laseen.')},
-    {ic:'ascendant',vol:1,min:1,title:L('Ascendants','Ascendenty'),text:L('Beings of exceptional power who can shape events and appear in readings of the Deck. Some, like Oponn, are worshipped as gods.', 'Bytosti mimořádné moci, které mohou zasahovat do událostí a objevují se při výkladu Balíčku. Některé, například Oponn, věřící uctívají jako bohy.')},
-    {ic:'tower',vol:1,min:5,title:L('The Azath Houses','Domy Azath'),text:L('Living houses with the power to imprison beings such as Raest. Their roots and grounds are as much a part of the prison as the building.', 'Živé domy, které dokážou uvěznit i bytosti jako Raest. K vězení patří kromě domu také jeho kořeny a pozemek.')},
-    {ic:'eye',vol:2,min:2,title:L('The Whirlwind','Smršť'),text:L('The name of the uprising against Malazan rule in Seven Cities and of the magical storm centred on Raraku. Sha’ik is its prophetess.', 'Jméno povstání proti malazské vládě v Sedmiměstí i kouzelné bouře, jejímž středem je Raraku. Prorokyní Smršti je Ša’ik.')},
-    {ic:'mask',vol:2,min:4,title:L('The Talon','Dráp'),text:L('Dancer’s covert organisation, formed to operate beyond the Empire’s borders. It came into conflict with the Claw.', 'Tajná organizace, kterou Tanečník založil pro operace za hranicemi říše. Dostala se do střetu se Spárem.')},
-    {ic:'chain',vol:3,min:1,title:L('The Crippled God','Chromý bůh'),text:L('Mages called down a god from another world in their attempt to overthrow Kallor. The fall devastated the land and broke the god’s body.', 'Mágové ve snaze svrhnout Kallora přivolali boha z jiného světa. Jeho pád zpustošil zemi a zmrzačil jeho tělo.')}
-  ];
+/*__WORLD_NOTES__*/
 
   // ===== data: chapters =====
   // Book structure comes from the shared VOLBOOKS; gi = cumulative chapter index within this volume.
@@ -659,7 +637,7 @@
   // ===== Kids' chapter recap "What happened in this chapter" (after reading) =====
 
   // ===== state =====
-  var KEY=BOOK.meta.key, PREFS_KEY='malazan_preferences';
+  var KEY=BOOK.meta.key, PREFS_KEY="__PREFS_KEY__";
   var state={mode:'tata', theme:null, lang:'en', read:{}};
   try{
     var s=JSON.parse(localStorage.getItem(KEY)), prefs=JSON.parse(localStorage.getItem(PREFS_KEY));
@@ -697,8 +675,8 @@
   // T(key): translates a UI string from the UI dictionary
   var UI = {
     en: {
-      brand_title:"The Book of the Fallen",
-      brand_sub:"A reader’s guide to Steven Erikson’s Malazan Book of the Fallen",
+      brand_title:"__EN_BRAND_TITLE__",
+      brand_sub:"__EN_BRAND_SUB__",
       mode_parent:"Guide", mode_kids:"Reader",
       spoiler_title:"Spoiler alert!",
       spoiler_text:"Guide mode can reveal events you haven’t read yet. Switch to Reader to hide spoilers.",
@@ -707,22 +685,22 @@
       journey:"Saga", chapters_of:"movements",
       guide_home:"Book Guide", volumes:"Books",
       tab_map:"Map", tab_chapters:"Movements", tab_characters:"Characters", tab_world:"World",
-      map_title:"The Malazan world", map_current:"This volume", map_earlier:"Earlier volumes",
+      map_title:"__EN_MAP_TITLE__", map_current:"This volume", map_earlier:"Earlier volumes",
       map_hint:"Drag to pan. Select a numbered stop to explore it.",
       zoom_in:"Zoom in", zoom_out:"Zoom out", zoom_reset:"Frame the route", zoom_world:"Show whole atlas",
       subseg_gallery:"Gallery", subseg_relations:"Relations",
-      world_intro:"A small encyclopedia of the Malazan world. In Reader mode it opens gradually: anything that would spoil the story stays hidden until you have read that far.",
+      world_intro:"__EN_WORLD_INTRO__",
       info_summary:"How it works · about the names",
       info_modes:"<b>Two modes.</b> <i>Guide</i> = full spoiler notes (summary, what to watch for, questions, an intensity meter). <i>Reader</i> = no spoilers: only what you have already read, plus recaps and quizzes. The series is adult fiction; the intensity meter warns about the darkest scenes.",
       info_unlock:"<b>Unlocking.</b> Mark a movement as read to update the map and unlock characters and places. Progress is saved in your browser.",
-      info_names:"<b>Names.</b> The guide uses names from the selected language’s edition.",
-      footer:"A fan-made reader’s guide · not affiliated with Steven Erikson or the publishers",
+      info_names:"__EN_INFO_NAMES__",
+      footer:"__EN_FOOTER__",
       here_label:"You are here", strip_empty:"The tale has not set out yet — stops appear here once you have read a movement.", stop_word:"Stop", place_locked:"The story has not reached this place yet — read on to unlock it.", place_empty:"Tap a stop below the map and it will carry you there.", fear_label:"Intensity",
       charhint_kids:"Characters unlock as you meet them in the story. Tap one to learn more.",
       charhint_parent:"An overview of the characters (Guide mode shows them all). Tap one for detail.",
       h_story_so_far:"The story so far", char_locked_arc:"We do not know this character well yet — keep reading and their story will fill in here.",
-      talk_label:"To talk about:", say_label:"Say:", close:"Close", artifact_name:"The Deck of Dragons",
-      world_races:"Peoples of the Malazan world", world_history:"A short history of the Malazan Empire", world_chronology:"Reading timeline",
+      talk_label:"To talk about:", say_label:"Say:", close:"Close", artifact_name:"__EN_ARTIFACT_NAME__",
+      world_races:"__EN_WORLD_RACES__", world_history:"__EN_WORLD_HISTORY__", world_chronology:"Reading timeline",
       relhint_kids:"How the characters connect. Whatever you have not read yet stays veiled.",
       relhint_parent:"How the characters connect (Guide mode shows everything).",
       read_q:"Read?", read_done:"Read",
@@ -732,11 +710,11 @@
       unlock_hint:"Once you have read the movement, tap <b>Read</b> and the recap, quiz and new characters unlock.",
       read_done_msg:"Read! The tale continues.",
       fear_ok:"all good.", fear_mid:"tense, but nothing graphic.", fear_high:"a dark scene — prepare yourself.",
-      key_moment:"Key moment:", illus_alt:"Illustration for the movement", map_alt:"Schematic atlas of the Malazan world"
+      key_moment:"Key moment:", illus_alt:"Illustration for the movement", map_alt:"__EN_MAP_ALT__"
     },
     cs: {
-      brand_title:"Kniha padlých",
-      brand_sub:"Čtenářský průvodce Malazskou knihou padlých Stevena Eriksona",
+      brand_title:"__CS_BRAND_TITLE__",
+      brand_sub:"__CS_BRAND_SUB__",
       mode_parent:"Průvodce", mode_kids:"Čtenář",
       spoiler_title:"Pozor na spoilery!",
       spoiler_text:"Režim Průvodce může prozradit, co se v příběhu stane dál. Pokud se chceš spoilerům vyhnout, přepni do režimu Čtenář.",
@@ -745,22 +723,22 @@
       journey:"Sága", chapters_of:"částí",
       guide_home:"Čtenářské průvodce", volumes:"Knihy",
       tab_map:"Mapa", tab_chapters:"Části", tab_characters:"Postavy", tab_world:"Svět",
-      map_title:"Malazský svět", map_current:"Tento svazek", map_earlier:"Předchozí svazky",
+      map_title:"__CS_MAP_TITLE__", map_current:"Tento svazek", map_earlier:"Předchozí svazky",
       map_hint:"Tažením posuneš mapu. Výběrem čísla zobrazíš zastávku.",
       zoom_in:"Přiblížit", zoom_out:"Oddálit", zoom_reset:"Zaměřit cestu", zoom_world:"Zobrazit celý atlas",
       subseg_gallery:"Galerie", subseg_relations:"Vztahy",
-      world_intro:"Malá encyklopedie Malazského světa. V režimu Čtenář se odkrývá postupně: co by prozradilo děj, zůstává skryté, dokud k tomu nedočteš.",
+      world_intro:"__CS_WORLD_INTRO__",
       info_summary:"Jak to funguje · o jménech",
       info_modes:"<b>Dva režimy.</b> <i>Průvodce</i> = plné poznámky se spoilery (shrnutí, na co se zaměřit, otázky, metr intenzity). <i>Čtenář</i> = bez spoilerů, jen to, co už jsi přečetl, plus rekapitulace a kvízy. Série je určená dospělým; metr intenzity upozorňuje na nejtemnější scény.",
       info_unlock:"<b>Odemykání.</b> Označením části za přečtenou aktualizuješ mapu a odemkneš postavy a místa. Postup se ukládá v prohlížeči.",
-      info_names:"<b>Jména.</b> Průvodce používá názvy ze zvoleného jazykového vydání.",
-      footer:"Fanouškovský čtenářský průvodce · neoficiální, bez spojení se Stevenem Eriksonem či vydavateli",
+      info_names:"__CS_INFO_NAMES__",
+      footer:"__CS_FOOTER__",
       here_label:"Tady jsme", strip_empty:"Příběh ještě nevyrazil — po přečtení části se tu objeví zastávky.", stop_word:"zastávka", place_locked:"Sem příběh ještě nedošel — čti dál a místo se odemkne.", place_empty:"Klikni na zastávku pod mapou a mapa tě k ní zaveze.", fear_label:"Intenzita",
       charhint_kids:"Postavy se odemykají, jakmile je v příběhu potkáš. Klikni a dozvíš se víc.",
       charhint_parent:"Přehled postav (v režimu Průvodce vidíš všechny). Klikni pro detail.",
       h_story_so_far:"Příběh zatím", char_locked_arc:"Tuhle postavu ještě moc neznáme — čti dál a její příběh se tu bude dopisovat.",
-      talk_label:"K zamyšlení:", say_label:"Vyslov:", close:"Zavřít", artifact_name:"Balíček draků",
-      world_races:"Národy Malazského světa", world_history:"Krátká historie Malazské říše", world_chronology:"Časová osa knihy",
+      talk_label:"K zamyšlení:", say_label:"Vyslov:", close:"Zavřít", artifact_name:"__CS_ARTIFACT_NAME__",
+      world_races:"__CS_WORLD_RACES__", world_history:"__CS_WORLD_HISTORY__", world_chronology:"Časová osa knihy",
       relhint_kids:"Jak spolu postavy souvisejí. Co jsi ještě nečetl, zůstává zahalené.",
       relhint_parent:"Jak spolu postavy souvisejí (v režimu Průvodce vidíš vše).",
       read_q:"Přečteno?", read_done:"Přečteno",
@@ -770,7 +748,7 @@
       unlock_hint:"Až část přečteš, klikni na <b>Přečteno</b> a odemkne se rekapitulace, kvíz i nové postavy.",
       read_done_msg:"Přečteno! Příběh pokračuje.",
       fear_ok:"v pohodě.", fear_mid:"napínavé, ale nic grafického.", fear_high:"temnější scéna — připrav se.",
-      key_moment:"Klíčový moment:", illus_alt:"Ilustrace k části", map_alt:"Schematický atlas Malazského světa"
+      key_moment:"Klíčový moment:", illus_alt:"Ilustrace k části", map_alt:"__CS_MAP_ALT__"
     }
   };
   if(BOOK.ui){ ['en','cs'].forEach(function(L){ if(BOOK.ui[L]){ for(var k in BOOK.ui[L]) UI[L][k]=BOOK.ui[L][k]; } }); } // per-book UI overrides
@@ -875,6 +853,7 @@
       b.style.top=point[1]+'%';
       b.dataset.stops=stops.map(function(p){return p.id;}).join(' ');
       b.textContent=stops.map(function(p){return p.seq;}).join('·');
+      if(onRegionalMap() && BOOK.map.labelsOnPins) b.dataset.label=t(stops[0].name);
       b.title=(here?T('here_label')+' · ':'')+names;
       b.setAttribute('aria-label',b.title);
       b.addEventListener('click',function(){
@@ -959,7 +938,7 @@
     // KIDS
     if(!peek){ return '<p class="locknote">'+icon('lock')+esc(T('locked_chapter'))+'</p>'; }
     if(!full){
-      var intro=t(KIDINTRO[c.gi]);
+      var intro=(c.gi===1 || state.read[c.gi-1]) && t(KIDINTRO[c.gi]);
       var kb='<div class="kidbox">';
       if(intro){
         kb+=blk('scroll',T(c.gi===1?'h_before_start':'h_prev'),'<p class="kidrecap">'+esc(intro[0])+'</p>')+
@@ -1219,12 +1198,12 @@
     if(VOLUMES.length<2) return;
     var box=$('#volswitch');
     var current=VOLUMES.find(function(v){return v.current;});
-    $('#volnumber').textContent=roman(current.order);
+    $('#volnumber').textContent=current.badge || roman(current.order);
     $('#voltitle').textContent=t(current.short);
     box.setAttribute('aria-label',T('volumes'));
     var fragment='#prefs=1&mode='+encodeURIComponent(state.mode)+'&theme='+encodeURIComponent(state.theme||'system')+'&lang='+encodeURIComponent(state.lang);
     box.innerHTML=VOLUMES.map(function(v){
-      var inner='<span class="voln">'+esc(roman(v.order))+'</span><span>'+esc(t(v.short))+'</span>';
+      var inner='<span class="voln">'+esc(v.badge || roman(v.order))+'</span><span>'+esc(t(v.short))+'</span>';
       return v.current ? '<span class="vol on" aria-current="page">'+inner+'</span>'
                        : '<a class="vol" href="'+esc(v.file+fragment)+'">'+inner+'</a>';
     }).join('');
@@ -1304,7 +1283,7 @@
   function renderRelations(){
     $('#relHint').textContent = T(state.mode==='kluci' ? 'relhint_kids' : 'relhint_parent');
     var R=BOOK.relations||{}, h='', rg=reachedGi();
-    function visible(item){return state.mode==='tata'||rg>=(typeof item.min==='number' && item.min>=1 && item.min<=6 ? item.min : 6);}
+    function visible(item){return state.mode==='tata'||rg>=(typeof item.min==='number' && item.min>=1 && item.min<=CH.length ? item.min : CH.length);}
     (R.blocks||[]).forEach(function(b){
       if(!visible(b)) return;
       h+='<div class="rel-block"><h3>'+esc(t(b.title))+'</h3><p class="rsub">'+esc(t(b.sub))+'</p><div class="chain">'+

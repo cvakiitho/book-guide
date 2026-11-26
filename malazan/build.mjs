@@ -14,11 +14,11 @@
 // Missing images don't fail the build — they become '' (the app shows an icon fallback) and are printed as a
 // per-volume "shot-list" so you know what still needs generating. Only stray build tokens fail.
 import fs from 'node:fs';
+import { seriesTemplate } from './series-template.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const ENGINE = path.join(ROOT, 'engine.template.html');
 const ASSETS = path.join(ROOT, 'assets');
 const BOOKS = path.join(ROOT, 'books');
 
@@ -46,7 +46,7 @@ const imageUri = (file) => {
 const noBom = (s) => s.replace(/^\uFEFF/, '');
 
 function localizedMap(file) {
-  const svg = noBom(fs.readFileSync(file, 'utf8'));
+  const svg = noBom(fs.readFileSync(file, 'utf8')).replace(/\r\n/g, '\n');
   // Replace only simple SVG text elements carrying a translation.
   const translatedLabel = /(<(text|title|desc)\b[^<>]*?) data-cs="([^"]*)"([^<>]*>)([^<]*)(<\/\2>)/g;
   const svgUri = (source) => 'data:image/svg+xml;base64,' + Buffer.from(source, 'utf8').toString('base64');
@@ -87,7 +87,8 @@ const volumesWithRoutes = present.map((volume) => {
   return { volume, source, route, map };
 });
 const routes = volumesWithRoutes.map(({ route }) => route);
-const engineSrc = noBom(fs.readFileSync(ENGINE, 'utf8'));
+const engineSrc = seriesTemplate(JSON.parse(fs.readFileSync(path.join(ROOT, 'series.json'), 'utf8')),
+  fs.readFileSync(path.join(ROOT, 'world.js'), 'utf8'));
 const switcher = present.map((v) => ({ file: v.file, order: v.order, short: v.short }));
 
 let hadError = false;

@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An English and Czech reading companion to Alastair Reynolds’s Revelation Space universe, with star charts, characters, reading notes and quizzes.">
+<title>Revelation Space — Book Guide</title>
+<style>
+  /* ===== Tokens: light "parchment" and dark "campfire" ===== */
+  :root{
+    --paper:#e8e0cc; --paper-2:#f1ead7; --panel:#f5efdf; --panel-2:#ebe3ce;
+    --ink:#2b2118; --ink-2:#5c4a34; --ink-3:#8a755a;
+    --line:rgba(43,33,24,.16); --line-2:rgba(43,33,24,.30);
+    --gold:#a9791c; --gold-2:#c9a24b; --ember:#9d2b25; --ember-2:#c0492f;
+    --elven:#3c6b57; --shadow:rgba(43,33,24,.20);
+    --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Cambria,Georgia,serif;
+    --display:"Trajan Pro","Cinzel","Palatino Linotype","Book Antiqua",Cambria,Georgia,serif;
+    --ui:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1b1710; --paper-2:#231e15; --panel:#26201a; --panel-2:#2f281f;
+      --ink:#ede1c7; --ink-2:#c4b28e; --ink-3:#8f7d5f;
+      --line:rgba(236,224,198,.14); --line-2:rgba(236,224,198,.26);
+      --gold:#d9b45a; --gold-2:#eccf8a; --ember:#d2553f; --ember-2:#e0745a;
+      --elven:#7cba9e; --shadow:rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#e8e0cc; --paper-2:#f1ead7; --panel:#f5efdf; --panel-2:#ebe3ce;
+    --ink:#2b2118; --ink-2:#5c4a34; --ink-3:#8a755a;
+    --line:rgba(43,33,24,.16); --line-2:rgba(43,33,24,.30);
+    --gold:#a9791c; --gold-2:#c9a24b; --ember:#9d2b25; --ember-2:#c0492f;
+    --elven:#3c6b57; --shadow:rgba(43,33,24,.20);
+  }
+  :root[data-theme="dark"]{
+    --paper:#1b1710; --paper-2:#231e15; --panel:#26201a; --panel-2:#2f281f;
+    --ink:#ede1c7; --ink-2:#c4b28e; --ink-3:#8f7d5f;
+    --line:rgba(236,224,198,.14); --line-2:rgba(236,224,198,.26);
+    --gold:#d9b45a; --gold-2:#eccf8a; --ember:#d2553f; --ember-2:#e0745a;
+    --elven:#7cba9e; --shadow:rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0}
+  .app{
+    font-family:var(--serif); color:var(--ink); background:var(--paper);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(201,162,75,.10), transparent 60%),
+      radial-gradient(60% 50% at 100% 100%, rgba(157,43,37,.06), transparent 60%);
+    min-height:100vh; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:18px clamp(12px,3vw,26px) 60px}
+
+  /* ===== Header ===== */
+  header.top{
+    position:sticky; top:0; z-index:40; backdrop-filter:blur(6px);
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:1080px; margin:0 auto; padding:10px clamp(12px,3vw,26px);
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:12px; margin-right:auto; min-width:0}
+  .crest{width:42px; height:42px; flex:none; color:var(--gold)}
+  .brand h1{font-family:var(--display); font-weight:700; letter-spacing:.06em;
+    font-size:clamp(1.05rem,2.4vw,1.5rem); margin:0; text-transform:uppercase; text-wrap:balance}
+  .brand p{margin:0; font-size:.78rem; color:var(--ink-2); font-family:var(--ui); letter-spacing:.02em}
+  .saga-link{padding:7px 12px; border:1px solid var(--line-2); border-radius:999px;
+    background:var(--panel-2); color:var(--ink-2); font-family:var(--ui); font-size:.8rem; font-weight:600; text-decoration:none}
+  .saga-link:hover,.saga-link:focus-visible{border-color:var(--gold); color:var(--ink)}
+
+  /* mode toggle = seal-style switch */
+  .modeswitch{display:inline-flex; background:var(--panel-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:3px; font-family:var(--ui); font-size:.8rem; box-shadow:inset 0 1px 2px var(--shadow)}
+  .modeswitch button{border:0; background:transparent; color:var(--ink-2); cursor:pointer;
+    padding:7px 14px; border-radius:999px; font-weight:600; letter-spacing:.02em; display:flex; align-items:center; gap:7px}
+  .modeswitch button.on{color:#fff; background:linear-gradient(180deg,var(--ember-2),var(--ember));
+    box-shadow:0 1px 4px var(--shadow)}
+  .modeswitch button.on.kids{background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+  .modeswitch svg{width:16px;height:16px}
+  /* round icon button (theme toggle) */
+  .iconbtn{width:38px; height:38px; flex:none; border-radius:999px; border:1px solid var(--line-2);
+    background:var(--panel-2); color:var(--ink-2); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:inset 0 1px 2px var(--shadow)}
+  .iconbtn:hover{border-color:var(--gold); color:var(--ink)}
+  .iconbtn svg{width:18px; height:18px}
+  .langsel{display:inline-flex; gap:5px; align-items:center}
+  .flagbtn{height:21px; padding:0; border-radius:5px; overflow:hidden; cursor:pointer; flex:none;
+    border:1px solid var(--line-2); background:var(--panel-2); display:inline-block; opacity:.5; transition:opacity .15s,box-shadow .15s,border-color .15s}
+  .flagbtn:hover{opacity:.85; border-color:var(--gold)}
+  .flagbtn.on{opacity:1; border-color:var(--gold-2); box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 40%,transparent)}
+  .flagbtn svg{display:block; height:21px; width:auto}
+
+  /* book switcher (volumes) */
+  .volpicker{max-width:1080px; margin:0 auto; padding:2px clamp(12px,3vw,26px) 0}
+  .volbar{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+  .vol{font-family:var(--ui); font-size:.8rem; font-weight:600; text-decoration:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line-2); background:var(--panel-2); color:var(--ink-2); transition:.15s}
+  .vol:hover{border-color:var(--gold); color:var(--ink)}
+  .vol .voln{width:19px; height:19px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    font-size:.62rem; font-weight:800; background:var(--ink-3); color:var(--paper)}
+  .vol.on{border-color:var(--gold-2); background:color-mix(in srgb,var(--gold) 16%,var(--panel)); color:var(--ink); cursor:default}
+  .vol.on .voln{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2b2118}
+  .volpicker-toggle{display:none}
+  @media (max-width:640px){
+    .volpicker{padding-bottom:6px}
+    .volpicker-toggle.vol{display:flex; width:100%; min-height:44px; text-align:left; cursor:pointer}
+    .volpicker-toggle:hover{border-color:var(--gold)}
+    .volpicker-label{margin-inline-start:auto; color:var(--ink-2); font-weight:500}
+    .volpicker-toggle svg{width:16px; height:16px; flex:none}
+    .volpicker-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .volpicker-toggle[aria-expanded="false"] + .volbar{display:none}
+    .volbar{max-height:45vh; overflow:auto; padding:6px 3px 3px}
+    .volbar .vol{min-height:36px}
+  }
+
+  /* progress "cesta" */
+  .road{max-width:1080px; margin:0 auto; padding:0 clamp(12px,3vw,26px) 10px}
+  .road-in{display:flex; align-items:center; gap:12px; font-family:var(--ui); font-size:.78rem; color:var(--ink-2)}
+  .road-track{flex:1; height:9px; border-radius:99px; background:var(--panel-2);
+    border:1px solid var(--line); overflow:hidden; position:relative}
+  .road-fill{height:100%; width:0%; border-radius:99px;
+    background:repeating-linear-gradient(90deg,var(--ember),var(--ember) 7px,var(--ember-2) 7px,var(--ember-2) 14px);
+    transition:width .5s ease}
+  .road b{color:var(--ink); font-variant-numeric:tabular-nums}
+
+  /* ===== Tabs ===== */
+  nav.tabs{display:flex; gap:6px; margin:16px 0 18px; flex-wrap:wrap; font-family:var(--ui)}
+  nav.tabs button{border:1px solid var(--line-2); background:var(--panel); color:var(--ink-2);
+    padding:9px 16px; border-radius:11px; cursor:pointer; font-weight:600; font-size:.9rem;
+    display:flex; align-items:center; gap:8px; transition:.15s}
+  nav.tabs button svg{width:17px;height:17px}
+  nav.tabs button:hover{border-color:var(--gold); color:var(--ink)}
+  nav.tabs button.on{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  nav.tabs button.on{background:linear-gradient(180deg,#3a2c1e,#2b2118); color:#f1ead7}
+
+  .spoiler-warning{margin:0 0 16px; padding:9px 12px; border:1px solid var(--line-2);
+    border-inline-start:3px solid var(--ember); border-radius:11px;
+    background:color-mix(in srgb,var(--ember) 10%,var(--panel)); font:.85rem/1.45 var(--ui)}
+
+  .view{display:none; animation:fade .3s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+  /* ===== Map ===== */
+  .map-heading{display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:6px 20px; margin:0 0 12px}
+  .map-heading h2{font-size:clamp(1.35rem,3vw,1.9rem); margin:0; line-height:1.15}
+  .map-legend{display:flex; flex-wrap:wrap; gap:4px 14px; font:.73rem var(--ui); color:var(--ink-2)}
+  .map-legend span{display:inline-flex; align-items:center; gap:6px}
+  .map-legend span[hidden]{display:none}
+  .map-legend i{width:18px; border-top:2px dashed var(--route-color,var(--ember))}
+  .map-legend .past i{border-top:2px dotted var(--ink-3)}
+  .map-viewport{position:relative; height:clamp(320px,61vh,540px); border:1px solid #62716a;
+    border-radius:var(--radius); overflow:hidden; background:#152a31; box-shadow:0 12px 34px -17px var(--shadow);
+    touch-action:none; cursor:grab; user-select:none}
+  .map-viewport.overview{height:auto; aspect-ratio:5/3; max-height:620px}
+  .map-viewport.grabbing{cursor:grabbing}
+  .map-stage{position:absolute; top:0; left:0; width:100%; transform-origin:0 0}
+  .map-stage.smooth{transition:transform .32s ease-out}
+  .map-img{display:block; width:100%; aspect-ratio:5/3; pointer-events:none}
+  .route{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+  .map-pin{position:absolute; transform:translate(-50%,-50%); z-index:1; display:grid; place-items:center;
+    min-width:22px; height:22px; padding:0 4px; border:1px solid #ffedc8; border-radius:20px;
+    background:#263d3c; color:#fff3d8; box-shadow:0 1px 5px #131d1b99; font:700 10px var(--ui);
+    font-variant-numeric:tabular-nums; cursor:pointer}
+  .map-pin[data-label]::after{content:attr(data-label);position:absolute;top:calc(100% + 5px);
+    width:max-content;max-width:clamp(76px,15vw,160px);padding:2px 5px;border-radius:4px;
+    color:#fcf1d6;background:#10202de8;font:600 clamp(10px,1.2vw,15px)/1.2 var(--ui);text-align:center}
+  .map-pin.here,.map-pin:hover,.map-pin:focus-visible{z-index:2; background:var(--route-color,#a94336)}
+  .map-pin.selected,.map-pin:focus-visible{outline:2px solid #ffedc8; outline-offset:2px}
+  @media(max-width:560px){
+    .map-viewport.regional{height:clamp(290px,76vw,425px)}
+    .map-viewport.regional .map-ctrls,.map-viewport.overview .map-ctrls{flex-direction:row}
+    .map-viewport.regional .map-pin,.map-viewport.overview .map-pin{font-size:.65rem;min-height:20px;min-width:20px;padding:0 3px}
+  }
+  .mapstrip{display:flex; gap:6px; overflow-x:auto; padding:4px 3px; margin-top:9px; scrollbar-width:thin}
+  .strip-empty{font:.85rem var(--ui); color:var(--ink-3); padding:10px 4px}
+  .mchip{flex:1 0 100px; min-width:100px; display:grid; grid-template-columns:auto 1fr; align-items:center;
+    text-align:left; gap:3px 7px; padding:8px; border:1px solid var(--line-2); border-radius:11px;
+    background:var(--panel-2); color:var(--ink); cursor:pointer; font-family:var(--ui); transition:.12s}
+  .mchip:hover{border-color:var(--gold)}
+  .mchip-n{width:22px; height:22px; border-radius:50%; background:var(--ember); color:#fff;
+    font-weight:800; font-size:.72rem; display:grid; place-items:center}
+  .mchip small{font-size:.73rem; line-height:1.18; color:var(--ink)}
+  .mchip.on{border-color:var(--gold); background:color-mix(in srgb,var(--gold) 16%,var(--panel))}
+  .mchip.sel{outline:2px solid var(--gold-2); outline-offset:1px}
+  .mchip-here{grid-column:2; font-size:.62rem; color:var(--elven); font-weight:700}
+  .map-ctrls{position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:4px; z-index:5;
+    padding:4px; background:#14282eea; border:1px solid #788c85; border-radius:11px; box-shadow:0 3px 12px #14252c77}
+  .map-ctrls button{width:38px; height:38px; padding:0; border-radius:6px; border:0; background:transparent;
+    color:#f0e5c7; font-size:1.18rem; cursor:pointer; font-family:var(--ui); display:grid; place-items:center}
+  .map-ctrls button:hover,.map-ctrls button:focus-visible{background:#3c5555}
+  .map-ctrls svg{width:18px; height:18px}
+  .map-hint{font:.78rem var(--ui); color:var(--ink-2); margin:4px 0 0}
+
+  .place-panel{margin-top:14px; border:1px solid var(--line-2); border-radius:var(--radius);
+    background:var(--panel); padding:16px 18px; box-shadow:0 6px 20px -14px var(--shadow)}
+  .place-panel.empty{color:var(--ink-2); font-style:italic}
+  .place-head{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+  .place-ic{width:40px;height:40px; color:var(--gold); flex:none}
+  .place-head h3{margin:0; font-family:var(--display); font-size:1.2rem; letter-spacing:.02em}
+  .place-head .en{font-family:var(--ui); font-size:.76rem; color:var(--ink-3); letter-spacing:.03em}
+
+  /* ===== Chapters ===== */
+  .booktitle{font-family:var(--display); text-transform:uppercase; letter-spacing:.12em; font-size:.95rem;
+    color:var(--gold); margin:22px 2px 12px; display:flex; align-items:center; gap:12px}
+  .booktitle::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line-2),transparent)}
+  .ch{border:1px solid var(--line-2); border-radius:var(--radius); background:var(--panel); margin-bottom:12px;
+    overflow:hidden; box-shadow:0 4px 16px -14px var(--shadow)}
+  .ch-head{display:flex; align-items:center; gap:14px; padding:14px 16px}
+  .ch-disclosure{display:flex; align-items:center; gap:14px; flex:1; min-width:0; padding:0; border:0;
+    background:transparent; color:inherit; text-align:left; cursor:pointer}
+  .ch-disclosure:disabled{cursor:default}
+  .ch-num{font-family:var(--display); font-weight:700; font-size:.95rem; color:var(--paper);
+    background:linear-gradient(180deg,#3a2c1e,#2b2118); min-width:44px; height:44px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; flex:none; letter-spacing:.02em}
+  :root[data-theme="dark"] .ch-num{background:linear-gradient(180deg,#4a3a26,#332818); color:var(--gold-2)}
+  .ch-t{flex:1; min-width:0}
+  .ch-t .ch-title{display:block; font-size:1.06rem; font-family:var(--serif); font-weight:700; text-wrap:balance}
+  .ch-t .en{display:block; font-family:var(--ui); font-size:.74rem; color:var(--ink-3); letter-spacing:.02em}
+  .fear{display:flex; align-items:center; gap:3px; margin-top:4px}
+  .fear .lab{font-family:var(--ui); font-size:.68rem; color:var(--ink-3); margin-right:4px; letter-spacing:.02em}
+  .flame{width:13px; height:13px; color:var(--ember)}
+  .flame.off{color:var(--line-2)}
+  .ch-read{flex:none; font-family:var(--ui); font-size:.76rem; font-weight:700; cursor:pointer;
+    border:1px solid var(--line-2); background:var(--panel-2); color:var(--ink-2); border-radius:9px; padding:8px 11px;
+    display:flex; align-items:center; gap:6px; white-space:nowrap}
+  .ch-read.done{background:linear-gradient(180deg,var(--elven),color-mix(in srgb,var(--elven) 70%, #000));
+    color:#fff; border-color:transparent}
+  .ch-read svg{width:15px;height:15px}
+  .ch-body{display:none; padding:2px 16px 18px; border-top:1px solid var(--line)}
+  .ch.open .ch-body{display:block; animation:fade .25s ease}
+  .ch.locked .ch-head{opacity:.62}
+  .caret{width:18px;height:18px;color:var(--ink-3); transition:transform .2s; flex:none}
+  .ch.open .caret{transform:rotate(90deg)}
+
+  .block{margin-top:14px}
+  .block h4{font-family:var(--ui); text-transform:uppercase; letter-spacing:.08em; font-size:.72rem;
+    color:var(--gold); margin:0 0 6px; display:flex; align-items:center; gap:7px}
+  .app h4 svg{width:15px; height:15px; flex:none}
+  .place-ic svg{width:100%; height:100%}
+  .caret svg{width:100%; height:100%}
+  .block p{margin:0}
+  .block p+p{margin-top:.7em}
+  .bullets{margin:0; padding-left:2px; list-style:none}
+  .bullets li{position:relative; padding-left:22px; margin:5px 0}
+  .bullets li::before{content:""; position:absolute; left:4px; top:.55em; width:7px; height:7px; border-radius:2px;
+    background:var(--gold); transform:rotate(45deg)}
+  .q-list li::before{background:var(--elven)}
+  .words{display:flex; flex-wrap:wrap; gap:8px}
+  .word{font-family:var(--ui); font-size:.82rem; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:9px; padding:6px 10px}
+  .word b{color:var(--ink)}
+  .word span{color:var(--ink-2)}
+  .fearnote{background:color-mix(in srgb,var(--ember) 12%, var(--panel)); border:1px solid color-mix(in srgb,var(--ember) 30%, transparent);
+    border-radius:10px; padding:10px 12px; font-size:.92rem}
+
+  .kidbox{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 10%,var(--panel)),var(--panel));
+    border:1px dashed var(--gold-2); border-radius:12px; padding:14px 16px; margin-top:10px}
+  .kidbox .teaser{font-size:1.05rem}
+  .kidbox .block:first-child{margin-top:2px}
+  .kidrecap{font-size:1.02rem; line-height:1.62; margin:0 0 .7em}
+  .kidrecap:last-child{margin-bottom:0}
+  .locknote{font-family:var(--ui); font-size:.86rem; color:var(--ink-2); display:flex; align-items:center; gap:8px; padding:6px 0}
+  .locknote svg{width:16px;height:16px;color:var(--gold)}
+
+  /* quiz */
+  .quiz{margin-top:12px}
+  .quiz .qq{margin:12px 0}
+  .quiz .qtext{font-weight:700; margin-bottom:7px}
+  .opts{display:flex; flex-wrap:wrap; gap:8px}
+  .opt{font-family:var(--ui); font-size:.9rem; cursor:pointer; border:1px solid var(--line-2);
+    background:var(--panel-2); color:var(--ink); border-radius:10px; padding:9px 13px; transition:.12s}
+  .opt:hover{border-color:var(--gold)}
+  .opt.correct{background:linear-gradient(180deg,var(--elven),color-mix(in srgb,var(--elven) 70%,#000)); color:#fff; border-color:transparent}
+  .opt.wrong{background:color-mix(in srgb,var(--ember) 22%,var(--panel)); border-color:var(--ember); text-decoration:line-through}
+  .opt:disabled{cursor:default}
+
+  /* ===== Characters ===== */
+  .charhint{font-family:var(--ui); font-size:.85rem; color:var(--ink-2); margin:0 2px 16px}
+  .char-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(146px,1fr)); gap:16px}
+  .char{border:1px solid var(--line-2); border-radius:16px; background:var(--panel); padding:9px 9px 10px;
+    text-align:center; cursor:pointer; transition:transform .18s,box-shadow .18s,border-color .18s;
+    box-shadow:0 18px 28px -24px var(--shadow)}
+  .char:hover{border-color:var(--gold); transform:translateY(-4px); box-shadow:0 26px 36px -22px var(--shadow)}
+  .char:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  /* large portrait image frame */
+  .pframe{aspect-ratio:3/4; border-radius:12px; overflow:hidden; background:var(--panel-2); position:relative;
+    box-shadow:inset 0 0 0 1px var(--line)}
+  .pframe img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+  .pframe.fallback{display:flex; align-items:center; justify-content:center; color:var(--ink-3)}
+  .pframe.fallback svg.portrait{width:100%; height:100%}
+  .pframe.fallback>svg:not(.portrait){width:38px; height:38px}
+  .char h4{margin:11px 4px 0; font-family:var(--serif); font-size:1.02rem; font-weight:600; line-height:1.16; text-wrap:balance}
+  .char .race{font-family:var(--ui); font-size:.67rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); margin-top:3px; font-weight:600}
+  .char.locked{cursor:default; box-shadow:0 10px 20px -20px var(--shadow)}
+  .char.locked h4{color:var(--ink-3)}
+  .char.locked .race{visibility:hidden}
+
+  /* medallion — kept for Relations nodes and World races */
+  .medallion{width:66px; height:66px; margin:0 auto 9px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 35% 30%, var(--panel-2), color-mix(in srgb,var(--gold) 22%,var(--panel)));
+    border:2px solid var(--gold-2); color:var(--gold); box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold) 12%,transparent)}
+  .medallion svg{width:34px; height:34px}
+  .medallion.pm{overflow:hidden; padding:0}
+  .medallion.pm svg.portrait{width:100%; height:100%; display:block}
+  .medallion.pm img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+  .char-detail{grid-column:1/-1}
+  .cd{border:1px solid var(--gold-2); border-radius:18px; background:var(--panel);
+    padding:18px; display:flex; gap:20px; align-items:flex-start; box-shadow:0 26px 44px -28px var(--shadow)}
+  .cd-pimg{flex:none; width:min(280px,42vw); aspect-ratio:3/4; border-radius:14px; overflow:hidden;
+    border:1px solid var(--gold-2); box-shadow:0 22px 36px -24px var(--shadow)}
+  .cd-pimg img{width:100%; height:100%; object-fit:cover; object-position:top center; display:block}
+  .cd .medallion{width:110px; height:110px; margin:0; flex:none}
+  .cd .cdbody{flex:1; min-width:0}
+  .cd h3{margin:0 0 2px; font-family:var(--display); font-size:1.35rem; letter-spacing:.01em}
+  .cd .en{font-family:var(--ui); font-size:.78rem; color:var(--ink-3)}
+  .cd .say{font-family:var(--ui); font-size:.82rem; color:var(--elven); margin:5px 0 9px}
+  .cd .say b{color:var(--ink-2); font-weight:600}
+  .cd .close{cursor:pointer; border:1px solid var(--line-2); background:var(--panel-2);
+    color:var(--ink-2); border-radius:9px; width:32px; height:32px; font-size:1rem; flex:none; align-self:flex-start}
+
+  /* race accents (Relations nodes + World races) */
+  .r-hobit .medallion{border-color:var(--elven); color:var(--elven)}
+  .r-carodej .medallion{border-color:var(--gold-2); color:var(--gold)}
+  .r-clovek .medallion{border-color:#9c7b4e; color:#9c7b4e}
+  .r-elf .medallion{border-color:#7fa8c9; color:#5f86ad}
+  .r-trpaslik .medallion{border-color:#b08d5a; color:#8a6b3c}
+  .r-zlo .medallion{border-color:var(--ember-2); color:var(--ember)}
+  .r-orc .medallion{border-color:var(--ember-2); color:var(--ember)}
+  .r-malazan .medallion{border-color:var(--ember-2); color:var(--ember)}
+  .r-human .medallion{border-color:#9c7b4e; color:#9c7b4e}
+  .r-tiste .medallion{border-color:#7fa8c9; color:#5f86ad}
+  .r-jaghut .medallion{border-color:#9cc7d8; color:#6aa1b8}
+  .r-imass .medallion{border-color:#b8a98a; color:#8d7c5d}
+  .r-soletaken .medallion{border-color:var(--gold-2); color:var(--gold)}
+  .r-god .medallion{border-color:var(--gold-2); color:var(--gold)}
+  .r-ascendant .medallion{border-color:var(--gold-2); color:var(--gold)}
+  .r-kchain .medallion{border-color:#8aa35a; color:#6b8440}
+  .r-forkrul .medallion{border-color:#b7c4cf; color:#8a9aa8}
+
+  /* ===== Sub-segment (Gallery / Relations) ===== */
+  .subseg{display:inline-flex; background:var(--panel-2); border:1px solid var(--line-2); border-radius:999px;
+    padding:3px; margin-bottom:16px; font-family:var(--ui); font-size:.84rem}
+  .subseg button{border:0; background:transparent; color:var(--ink-2); cursor:pointer; padding:7px 16px; border-radius:999px; font-weight:600}
+  .subseg button.on{background:linear-gradient(180deg,#3a2c1e,#2b2118); color:#f1ead7}
+
+  /* ===== World (lore) ===== */
+  .lore-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px}
+  .lore{border:1px solid var(--line-2); border-radius:var(--radius); background:var(--panel); padding:16px 18px;
+    box-shadow:0 4px 16px -14px var(--shadow)}
+  .lore.wide{grid-column:1/-1}
+  .lore-head{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+  .lore-ic{width:44px;height:44px;border-radius:12px; display:flex;align-items:center;justify-content:center; flex:none;
+    background:radial-gradient(circle at 35% 30%, var(--panel-2), color-mix(in srgb,var(--gold) 20%,var(--panel)));
+    border:1px solid var(--gold-2); color:var(--gold)}
+  .lore-ic svg{width:26px;height:26px}
+  .lore h3{margin:0; font-family:var(--display); font-size:1.1rem; letter-spacing:.01em}
+  .lore p{margin:0; font-size:.95rem}
+  .race-list{display:flex; flex-direction:column; gap:10px; margin-top:4px}
+  .race-row{display:flex; align-items:center; gap:12px}
+  .race-row .medallion{width:46px;height:46px;margin:0;flex:none}
+  .race-row .medallion svg{width:24px;height:24px}
+  .race-row b{font-family:var(--serif)}
+  .race-row span{color:var(--ink-2); font-size:.9rem}
+  .timeline{margin:6px 0 0; padding:0; list-style:none; position:relative}
+  .timeline::before{content:"";position:absolute; left:7px; top:6px; bottom:10px; width:2px; background:linear-gradient(var(--gold-2),transparent)}
+  .timeline li{position:relative; padding:0 0 14px 30px}
+  .timeline li::before{content:"";position:absolute; left:2px; top:4px; width:12px;height:12px;border-radius:50%; background:var(--ember); border:2px solid var(--gold-2)}
+  .timeline .tage{font-family:var(--ui); font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--gold); display:block}
+  .timeline .tt{font-weight:700}
+
+  /* ===== Relations ===== */
+  .rel-block{margin-bottom:24px}
+  .rel-block h3{font-family:var(--display); font-size:1.05rem; letter-spacing:.02em; margin:0 0 4px; color:var(--ink)}
+  .rel-block .rsub{font-family:var(--ui); font-size:.82rem; color:var(--ink-2); margin:0 0 12px}
+  .chain{display:flex; flex-wrap:wrap; align-items:flex-start; gap:4px}
+  .node{display:flex; flex-direction:column; align-items:center; width:86px; text-align:center; flex:none}
+  .node .medallion{width:54px;height:54px;margin:0 0 5px}
+  .node .medallion svg{width:27px;height:27px}
+  .node small{font-family:var(--ui); font-size:.72rem; line-height:1.15; color:var(--ink)}
+  .node.locked .medallion{background:var(--panel-2);border-color:var(--line-2);color:var(--ink-3)}
+  .node.locked small{color:var(--ink-3)}
+  .arrow{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; color:var(--gold); flex:none; min-width:52px; padding-top:16px}
+  .arrow svg{width:28px;height:12px}
+  .arrow em{font-style:normal; font-family:var(--ui); font-size:.62rem; color:var(--ink-2); text-align:center; line-height:1.1; margin-top:3px}
+  .nine{display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:12px;
+    border:1px solid var(--line-2); border-radius:var(--radius); background:var(--panel); padding:16px}
+  .nine .node{width:auto}
+  .ninecap{font-family:var(--ui); font-size:.78rem; color:var(--ink-3); margin-top:10px; text-align:center}
+
+  /* ===== Character diary (in detail) ===== */
+  .cd .arc{margin-top:14px}
+  .cd .arc h4{font-family:var(--ui); text-transform:uppercase; letter-spacing:.08em; font-size:.72rem;
+    color:var(--gold); margin:0 0 8px; display:flex; align-items:center; gap:7px}
+  .arc-tl{margin-top:0}
+  .arc-tl li{padding-bottom:11px}
+  .arc-tl .tage{font-size:.67rem}
+  .ahead{margin-top:12px; display:flex; gap:9px; align-items:flex-start; font-size:.92rem;
+    background:color-mix(in srgb,var(--elven) 12%, var(--panel));
+    border:1px solid color-mix(in srgb,var(--elven) 32%, transparent); border-radius:10px; padding:10px 12px}
+  .ahead svg{width:16px; height:16px; color:var(--elven); flex:none; margin-top:2px}
+  .ahead b{color:var(--ink)}
+
+  /* ===== Chapter illustration ===== */
+  .illus{margin:6px 0 16px; border:1px solid var(--line-2); border-radius:14px; overflow:hidden;
+    background:var(--panel-2); box-shadow:0 10px 24px -16px var(--shadow)}
+  .illus svg, .illus img{display:block; width:100%; height:auto}
+  .illus figcaption{padding:11px 15px; font-size:.92rem; color:var(--ink); line-height:1.5; background:var(--panel)}
+  .illus figcaption b{color:var(--ember); font-family:var(--ui); font-size:.7rem; text-transform:uppercase;
+    letter-spacing:.06em; margin-right:4px}
+
+  /* ===== Info ===== */
+  .info{margin-top:26px; border:1px solid var(--line); border-radius:12px; background:var(--panel-2); padding:12px 16px;
+    font-family:var(--ui); font-size:.82rem; color:var(--ink-2)}
+  .info summary{cursor:pointer; font-weight:700; color:var(--ink)}
+  .info a{color:var(--ember)}
+  .foot{text-align:center; font-family:var(--ui); font-size:.72rem; color:var(--ink-3); margin-top:26px}
+
+  @media (max-width:560px){
+    .brand p{display:none}
+    .cd{flex-direction:column; align-items:stretch}
+    .cd-pimg{width:min(260px,62vw); align-self:center}
+    .char-grid{grid-template-columns:repeat(auto-fill,minmax(45%,1fr))}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <svg class="crest" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor"><circle cx="24" cy="24" r="10" stroke-width="2"/><ellipse cx="24" cy="24" rx="22" ry="6" transform="rotate(-33 24 24)" stroke-width="2"/><path d="m38 3 1.3 3.7L43 8l-3.7 1.3L38 13l-1.3-3.7L33 8l3.7-1.3Z" fill="currentColor" stroke="none"/></svg>
+        <div>
+          <h1 data-i18n="brand_title">Revelation Space</h1>
+          <p data-i18n="brand_sub">A reader’s guide to Alastair Reynolds</p>
+        </div>
+      </div>
+      <a class="saga-link" href="../index.html" data-i18n="guide_home">Book Guide</a>
+      <div class="modeswitch" id="modeswitch">
+        <button data-mode="tata" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c2-1 5-1 8 1 3-2 6-2 8-1v14c-2-1-5-1-8 1-3-2-6-2-8-1z"/><path d="M12 7v13" stroke-linecap="round"/></svg><span data-i18n="mode_parent">Guide</span></button>
+        <button data-mode="kluci" class="kids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><span data-i18n="mode_kids">Reader</span></button>
+      </div>
+      <button class="iconbtn" id="themeToggle" type="button" title="Světlý / tmavý motiv" aria-label="Přepnout motiv"></button>
+      <div class="langsel" id="langsel"></div>
+    </div>
+    <div class="volpicker" id="volpicker" hidden>
+      <button class="volpicker-toggle vol on" id="voltoggle" type="button" aria-expanded="false" aria-controls="volswitch">
+        <span class="voln" id="volnumber"></span><span id="voltitle"></span>
+        <span class="volpicker-label" data-i18n="volumes">Books</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <nav class="volbar" id="volswitch" aria-label="Books"></nav>
+    </div>
+    <div class="road">
+      <div class="road-in">
+        <span data-i18n="journey">Saga</span>
+        <div class="road-track"><div class="road-fill" id="roadFill"></div></div>
+        <span><b id="chDone">0</b>/<b id="chTotal">6</b> <span data-i18n="chapters_of">movements</span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sekce">
+      <button data-view="mapa" class="on" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span data-i18n="tab_map">Mapa</span></button>
+      <button data-view="kapitoly" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c2-1 5-1 8 1 3-2 6-2 8-1v14c-2-1-5-1-8 1-3-2-6-2-8-1z"/><path d="M12 7v13"/></svg><span data-i18n="tab_chapters">Kapitoly</span></button>
+      <button data-view="postavy" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/></svg><span data-i18n="tab_characters">Postavy</span></button>
+      <button data-view="svet" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span data-i18n="tab_world">Svět</span></button>
+    </nav>
+
+    <div role="status">
+      <p class="spoiler-warning" id="spoilerWarning" hidden>
+        <strong data-i18n="spoiler_title">Spoiler alert!</strong>
+        <span data-i18n="spoiler_text">Guide mode can reveal events you haven’t read yet. Switch to Reader to hide spoilers.</span>
+      </p>
+    </div>
+
+    <!-- MAPA -->
+    <section class="view on" id="view-mapa">
+      <div class="map-heading">
+        <h2 data-i18n="map_title">Atlas of Revelation Space</h2>
+        <div class="map-legend">
+          <span id="mapActiveKey" hidden><i aria-hidden="true"></i><b data-i18n="map_current">This volume</b></span>
+          <span class="past" id="mapPastKey" hidden><i aria-hidden="true"></i><b data-i18n="map_earlier">Earlier volumes</b></span>
+        </div>
+      </div>
+      <div class="map-viewport" id="mapVp">
+        <div class="map-stage" id="mapStage">
+          <img class="map-img" id="mapImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCI+CiAgICA8dGl0bGU+RGlhbW9uZCBEb2dzLCBUdXJxdW9pc2UgRGF5cyDCtyBsb2NhdGlvbnM8L3RpdGxlPgogICAgPGRlZnM+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2t5IiBjeD0iLjMyIiBjeT0iLjM0IiByPSIuOTUiPjxzdG9wIHN0b3AtY29sb3I9IiMyODQzNGYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzE0MjkzNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MTQxZiIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icGxhbmV0IiBjeD0iLjI4IiBjeT0iLjIiIHI9Ii44NSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YxZDdhNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYjc4OTY2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQzNTQ0Ii8+PC9yYWRpYWxHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJzZWEiIGN4PSIuMjUiIGN5PSIuMiIgcj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNjNWU2ZGMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzQ5ODM4ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2Mzc0NSIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3VuIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmNmQ0Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNlYmMyOTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhOTc2NTQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgICA8cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI3NSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEwMCAwSDBWNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzczOTNhMCIgb3BhY2l0eT0iLjE1Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPHN0eWxlPnRleHR7ZmlsbDojZjZlOGNmO2ZvbnQ6NjAwIDE5cHggR2VvcmdpYSxzZXJpZjt0ZXh0LWFuY2hvcjptaWRkbGU7cGFpbnQtb3JkZXI6c3Ryb2tlO3N0cm9rZTojMTQyODM1O3N0cm9rZS13aWR0aDo1cHg7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfTwvc3R5bGU+CiAgICA8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjc2t5KSIvPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNncmlkKSIvPgogICAgPGcgZmlsbD0iI2U4ZGFjNSI+PGNpcmNsZSBjeD0iNDEiIGN5PSIyOSIgcj0iMS42IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNjc1IiBjeT0iMjU5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNDMiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjU5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjE5OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9Ijg5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijk2NSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNTcxIiBjeT0iNDE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMjExIiBjeT0iMTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTkzIiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyMjMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjExMSIgY3k9Ijg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNzY1IiBjeT0iNDk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iNDQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSI0MDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ5NSIgY3k9IjQ3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjU1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjI1IiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI3NDEiIGN5PSIxNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIzMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjExMyIgcj0iMS42IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIzNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI1OTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIxNTEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1MDUiIGN5PSI1ODkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4OTMiIGN5PSIzMjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNzcxIiBjeT0iNDY5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyNjEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3ODUiIGN5PSIxMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSI1ODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjkzNSIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjU2MSIgY3k9IjM4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjMzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjI5OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iMjkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0MDUiIGN5PSIzMTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIzNTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg5NSIgY3k9IjUyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI3MjUiIGN5PSIyMDMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjQ2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODk1IiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSI0NDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIxODEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjY0MyIgY3k9IjMyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iOTE1IiBjeT0iMTMzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMjIxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNTYxIiBjeT0iNDMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTM1IiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMzQzIiBjeT0iMjMzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc4NSIgY3k9IjE3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjI2MSIgY3k9IjEzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc3MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjE0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjE5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNTA1IiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTUxIiBjeT0iMzU5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI0ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjIwMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNzUiIGN5PSI0MDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc0MSIgY3k9IjI4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjYyNSIgY3k9IjU1OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTQzIiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0OTUiIGN5PSI1OTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSIzNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSIxMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI1MzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI2NDMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc2NSIgY3k9IjIzMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iMTE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI1OTMiIGN5PSI1MzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg4NSIgY3k9IjUyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjU3MSIgY3k9IjU4MSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTY1IiBjeT0iNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIxNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9IjI2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjE3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNDAzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjY3NSIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMzI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijc3NSIgY3k9IjM1OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjExMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMzQ1IiBjeT0iNDkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMjk5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijk1NSIgY3k9IjU4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iODcxIiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTExIiBjeT0iMjgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTg1IiBjeT0iMjY5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iMzIzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNDExIiBjeT0iMzg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNjIxIiBjeT0iNDgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iNTk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NTUiIGN5PSIzMTMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjgwMSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjE4MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjU5NSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjUyNSIgY3k9IjM1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1OTEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjEzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSI0NDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIxMzEiIGN5PSIyOTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4NTEiIGN5PSIxODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI2MDUiIGN5PSI4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM5MyIgY3k9IjIzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTYxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4NDMiIGN5PSI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODM1IiBjeT0iMTczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PC9nPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Nzk0OWMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA2Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjgwIiByPSIzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjQwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPgogICAgPHBhdGggZD0iTTMyIDU0VjMyaDIzbTg5MCAwaDIzdjIyTTMyIDU0NnYyMmgyM204OTAgMGgyM3YtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2YWM4MCIgb3BhY2l0eT0iLjY1Ii8+CiAgICAKICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMCAxODYpIj48cGF0aCBkPSJNLTI3IDE4aDU1TS0yMSAxOFYtM2w4LTR2MjVtMSAwdi0zM2w4LTYgNSA4djMxbTMgMFYtNWw4LTUgNyA1djIzIiBmaWxsPSIjNDM2MjcxIiBzdHJva2U9IiNkOWNjYjAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzAgMTE0KSI+PHBhdGggZD0iTS0yNyAxOGg1NU0tMjEgMThWLTNsOC00djI1bTEgMHYtMzNsOC02IDUgOHYzMW0zIDBWLTVsOC01IDcgNXYyMyIgZmlsbD0iIzQzNjI3MSIgc3Ryb2tlPSIjZDljY2IwIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzkwIDM3MikiPjxjaXJjbGUgcj0iMjciIGZpbGw9InVybCgjc2VhKSIvPjxwYXRoIGQ9Ik0tMjMtOHE4LTggMjAgMHQyMCAwTS0yMCA3cTExLTYgMjEgMHQyMC0xIiBzdHJva2U9IiNhZmRkZDEiIGZpbGw9Im5vbmUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQwIDQzOCkiPjxlbGxpcHNlIHJ4PSIyOCIgcnk9IjEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNiN2NkZDAiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Im0tMjMgMTAgNDYtMjAiIHN0cm9rZT0iI2RmYzA5MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvc3ZnPg==" data-src-cs="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCI+CiAgICA8dGl0bGU+RGlhbW9uZCBEb2dzLCBUdXJxdW9pc2UgRGF5cyDCtyBtw61zdGEgZMSbamU8L3RpdGxlPgogICAgPGRlZnM+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2t5IiBjeD0iLjMyIiBjeT0iLjM0IiByPSIuOTUiPjxzdG9wIHN0b3AtY29sb3I9IiMyODQzNGYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzE0MjkzNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MTQxZiIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icGxhbmV0IiBjeD0iLjI4IiBjeT0iLjIiIHI9Ii44NSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YxZDdhNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYjc4OTY2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQzNTQ0Ii8+PC9yYWRpYWxHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJzZWEiIGN4PSIuMjUiIGN5PSIuMiIgcj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNjNWU2ZGMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzQ5ODM4ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2Mzc0NSIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3VuIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmNmQ0Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNlYmMyOTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhOTc2NTQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgICA8cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI3NSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEwMCAwSDBWNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzczOTNhMCIgb3BhY2l0eT0iLjE1Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPHN0eWxlPnRleHR7ZmlsbDojZjZlOGNmO2ZvbnQ6NjAwIDE5cHggR2VvcmdpYSxzZXJpZjt0ZXh0LWFuY2hvcjptaWRkbGU7cGFpbnQtb3JkZXI6c3Ryb2tlO3N0cm9rZTojMTQyODM1O3N0cm9rZS13aWR0aDo1cHg7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfTwvc3R5bGU+CiAgICA8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjc2t5KSIvPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNncmlkKSIvPgogICAgPGcgZmlsbD0iI2U4ZGFjNSI+PGNpcmNsZSBjeD0iNDEiIGN5PSIyOSIgcj0iMS42IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNjc1IiBjeT0iMjU5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNDMiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjU5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjE5OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9Ijg5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijk2NSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNTcxIiBjeT0iNDE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMjExIiBjeT0iMTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTkzIiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyMjMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjExMSIgY3k9Ijg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNzY1IiBjeT0iNDk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iNDQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSI0MDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ5NSIgY3k9IjQ3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjU1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjI1IiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI3NDEiIGN5PSIxNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIzMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjExMyIgcj0iMS42IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIzNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI1OTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIxNTEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1MDUiIGN5PSI1ODkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4OTMiIGN5PSIzMjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNzcxIiBjeT0iNDY5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyNjEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3ODUiIGN5PSIxMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSI1ODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjkzNSIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjU2MSIgY3k9IjM4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjMzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjI5OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iMjkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0MDUiIGN5PSIzMTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIzNTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg5NSIgY3k9IjUyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI3MjUiIGN5PSIyMDMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjQ2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODk1IiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSI0NDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIxODEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjY0MyIgY3k9IjMyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iOTE1IiBjeT0iMTMzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMjIxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNTYxIiBjeT0iNDMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTM1IiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMzQzIiBjeT0iMjMzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc4NSIgY3k9IjE3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjI2MSIgY3k9IjEzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc3MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjE0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjE5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNTA1IiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTUxIiBjeT0iMzU5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI0ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjIwMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNzUiIGN5PSI0MDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc0MSIgY3k9IjI4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjYyNSIgY3k9IjU1OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTQzIiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0OTUiIGN5PSI1OTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSIzNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSIxMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI1MzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI2NDMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc2NSIgY3k9IjIzMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iMTE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI1OTMiIGN5PSI1MzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg4NSIgY3k9IjUyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjU3MSIgY3k9IjU4MSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTY1IiBjeT0iNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIxNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9IjI2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjE3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNDAzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjY3NSIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMzI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijc3NSIgY3k9IjM1OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjExMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMzQ1IiBjeT0iNDkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMjk5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijk1NSIgY3k9IjU4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iODcxIiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTExIiBjeT0iMjgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTg1IiBjeT0iMjY5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iMzIzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNDExIiBjeT0iMzg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNjIxIiBjeT0iNDgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iNTk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NTUiIGN5PSIzMTMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjgwMSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjE4MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjU5NSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjUyNSIgY3k9IjM1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1OTEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjEzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSI0NDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIxMzEiIGN5PSIyOTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4NTEiIGN5PSIxODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI2MDUiIGN5PSI4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM5MyIgY3k9IjIzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTYxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4NDMiIGN5PSI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODM1IiBjeT0iMTczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PC9nPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Nzk0OWMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA2Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjgwIiByPSIzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjQwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPgogICAgPHBhdGggZD0iTTMyIDU0VjMyaDIzbTg5MCAwaDIzdjIyTTMyIDU0NnYyMmgyM204OTAgMGgyM3YtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2YWM4MCIgb3BhY2l0eT0iLjY1Ii8+CiAgICAKICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxMCAxODYpIj48cGF0aCBkPSJNLTI3IDE4aDU1TS0yMSAxOFYtM2w4LTR2MjVtMSAwdi0zM2w4LTYgNSA4djMxbTMgMFYtNWw4LTUgNyA1djIzIiBmaWxsPSIjNDM2MjcxIiBzdHJva2U9IiNkOWNjYjAiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NzAgMTE0KSI+PHBhdGggZD0iTS0yNyAxOGg1NU0tMjEgMThWLTNsOC00djI1bTEgMHYtMzNsOC02IDUgOHYzMW0zIDBWLTVsOC01IDcgNXYyMyIgZmlsbD0iIzQzNjI3MSIgc3Ryb2tlPSIjZDljY2IwIiBzdHJva2Utd2lkdGg9IjIiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzkwIDM3MikiPjxjaXJjbGUgcj0iMjciIGZpbGw9InVybCgjc2VhKSIvPjxwYXRoIGQ9Ik0tMjMtOHE4LTggMjAgMHQyMCAwTS0yMCA3cTExLTYgMjEgMHQyMC0xIiBzdHJva2U9IiNhZmRkZDEiIGZpbGw9Im5vbmUiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQwIDQzOCkiPjxlbGxpcHNlIHJ4PSIyOCIgcnk9IjEzIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIpIiBmaWxsPSJub25lIiBzdHJva2U9IiNiN2NkZDAiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Im0tMjMgMTAgNDYtMjAiIHN0cm9rZT0iI2RmYzA5MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PC9nPjwvc3ZnPg==" data-world-en="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCI+CiAgICA8dGl0bGU+QXRsYXMgb2YgUmV2ZWxhdGlvbiBTcGFjZTwvdGl0bGU+CiAgICA8ZGVmcz4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJza3kiIGN4PSIuMzIiIGN5PSIuMzQiIHI9Ii45NSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI4NDM0ZiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMTQyOTM2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDkxNDFmIi8+PC9yYWRpYWxHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwbGFuZXQiIGN4PSIuMjgiIGN5PSIuMiIgcj0iLjg1Ij48c3RvcCBzdG9wLWNvbG9yPSIjZjFkN2E0Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNiNzg5NjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNDM1NDQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InNlYSIgY3g9Ii4yNSIgY3k9Ii4yIiByPSIuOSI+PHN0b3Agc3RvcC1jb2xvcj0iI2M1ZTZkYyIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNDk4MzhlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTYzNzQ1Ii8+PC9yYWRpYWxHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJzdW4iPjxzdG9wIHN0b3AtY29sb3I9IiNmZmY2ZDQiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ViYzI5MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5NzY1NCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxwYXR0ZXJuIGlkPSJncmlkIiB3aWR0aD0iMTAwIiBoZWlnaHQ9Ijc1IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMTAwIDBIMFY3NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzM5M2EwIiBvcGFjaXR5PSIuMTUiLz48L3BhdHRlcm4+CiAgICA8L2RlZnM+CiAgICA8c3R5bGU+dGV4dHtmaWxsOiNmNmU4Y2Y7Zm9udDo2MDAgMTlweCBHZW9yZ2lhLHNlcmlmO3RleHQtYW5jaG9yOm1pZGRsZTtwYWludC1vcmRlcjpzdHJva2U7c3Ryb2tlOiMxNDI4MzU7c3Ryb2tlLXdpZHRoOjVweDtzdHJva2UtbGluZWpvaW46cm91bmR9PC9zdHlsZT4KICAgIDxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNza3kpIi8+PHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNjAwIiBmaWxsPSJ1cmwoI2dyaWQpIi8+CiAgICA8ZyBmaWxsPSIjZThkYWM1Ij48Y2lyY2xlIGN4PSI0MSIgY3k9IjI5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIzNDEiIGN5PSIxMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI2NzUiIGN5PSIyNTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI0MyIgY3k9IjQxMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNDQ1IiBjeT0iNTkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iODgxIiBjeT0iMTk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMzUxIiBjeT0iNDMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODU1IiBjeT0iODkiIHI9IjEuNiIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM5MyIgY3k9IjM3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iOTY1IiBjeT0iODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI1NzEiIGN5PSI0MTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyMTEiIGN5PSIxODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI4ODUiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI1OTMiIGN5PSIzODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjIyMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTExIiBjeT0iODkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI5MjEiIGN5PSI1ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3NjUiIGN5PSI0OTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI2NDMiIGN5PSI0NDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjU1NSIgY3k9IjQxMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjUwMSIgY3k9IjQwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjQ4MSIgY3k9IjQzMSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNDk1IiBjeT0iNDc5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTQzIiBjeT0iNTUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI2MjUiIGN5PSI1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9Ijc0MSIgY3k9IjE3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijg5MSIgY3k9IjMzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijc1IiBjeT0iNTA5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMTEzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjU0NSIgY3k9IjM0MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjgzMSIgY3k9IjU5OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjE1MSIgY3k9IjI4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjUwNSIgY3k9IjU4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjMyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMzE1IiBjeT0iODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI3NzEiIGN5PSI0NjkiIHI9IjEuNiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjI2MSIgY3k9IjI4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijc4NSIgY3k9IjExOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM0MyIgY3k9IjU4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iOTM1IiBjeT0iNDczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNTYxIiBjeT0iMzg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMjIxIiBjeT0iMzMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTE1IiBjeT0iMjk5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI2NDMiIGN5PSIyOTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjMxMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjIwMSIgY3k9IjM1OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjMxIiBjeT0iNDMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODk1IiBjeT0iNTI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNzkzIiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjIwMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNjkxIiBjeT0iMzc5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNjkxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNzI1IiBjeT0iMjA5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNzkzIiBjeT0iNDYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI4OTUiIGN5PSIxNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQ0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjIwMSIgY3k9IjE4MSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNDA1IiBjeT0iNTM5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iMzIzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI5MTUiIGN5PSIxMzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIyMjEiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1NjEiIGN5PSI0MzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI5MzUiIGN5PSIzMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSIyMzMiIHI9IjEuNiIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNzg1IiBjeT0iMTczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMjYxIiBjeT0iMTM5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNzcxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iMzE1IiBjeT0iMTQ5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iODkzIiBjeT0iMTkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1MDUiIGN5PSIyNjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIxNTEiIGN5PSIzNTkiIHI9IjEuNiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjgzMSIgY3k9IjQ4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjU0NSIgY3k9IjI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMjkzIiBjeT0iMjAzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjQwMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9Ijg5MSIgY3k9IjI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNzQxIiBjeT0iMjgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNjI1IiBjeT0iNTU5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI1NDMiIGN5PSIyNjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ5NSIgY3k9IjU5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjQ4MSIgY3k9IjM0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjUwMSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjU1NSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjY0MyIgY3k9IjM3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNzY1IiBjeT0iMjMzIiByPSIxLjYiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI5MjEiIGN5PSIxMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIxMTEiIGN5PSIzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjU2OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU5MyIgY3k9IjUzMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iNTIzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMjExIiBjeT0iNTM5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNTcxIiBjeT0iNTgxIiByPSIxLjYiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI5NjUiIGN5PSI0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM5MyIgY3k9IjE0MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODU1IiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzUxIiBjeT0iNDA5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iODgxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNDQ1IiBjeT0iMTc5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNDMiIGN5PSI0MDMiIHI9IjEuNiIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjc1IiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIzNDEiIGN5PSIzMjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNzc1IiBjeT0iMzU5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTQzIiBjeT0iMTEzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIzNDUiIGN5PSI0OTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIxODEiIGN5PSIyOTkiIHI9IjEuNiIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjUxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTU1IiBjeT0iNTg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iODkzIiBjeT0iNDczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI4NjUiIGN5PSIzODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4NzEiIGN5PSIzMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI5MTEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI5ODUiIGN5PSIyNjkiIHI9IjEuNiIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjkzIiBjeT0iMjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIzMjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI0MTEiIGN5PSIzODkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI2MjEiIGN5PSI0ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI4NjUiIGN5PSI1OTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIxNDMiIGN5PSIxNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ1NSIgY3k9IjMxMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iODAxIiBjeT0iNTA5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNTk1IiBjeT0iMzc5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNDMiIGN5PSI1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNTI1IiBjeT0iMzUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNDEiIGN5PSI3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjU5MSIgY3k9IjQzMSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iMTc1IiBjeT0iMjA5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNzkzIiBjeT0iMTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjQ0MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjEzMSIgY3k9IjI5OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijg1MSIgY3k9IjE4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjYwNSIgY3k9Ijg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMzkzIiBjeT0iMjMiIHI9IjEuNiIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMjE1IiBjeT0iNTgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNzEiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI5NjEiIGN5PSI1ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI4ODUiIGN5PSIxOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg0MyIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI4MzUiIGN5PSIxNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48L2c+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjgwIiByPSI4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iMTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Nzk0OWMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA2Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjgwIiByPSIyNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjMyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iNDAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Nzk0OWMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA2Ii8+CiAgICA8cGF0aCBkPSJNMzIgNTRWMzJoMjNtODkwIDBoMjN2MjJNMzIgNTQ2djIyaDIzbTg5MCAwaDIzdi0yMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzZhYzgwIiBvcGFjaXR5PSIuNjUiLz4KICAgIDxwYXRoIGQ9Ik0zMiA0NzRoOTM2IiBzdHJva2U9IiM4YjlkYTAiIG9wYWNpdHk9Ii42Ii8+PHRleHQgeD0iNTAwIiB5PSI1MDEiIHN0eWxlPSJmb250OjE2cHggc3lzdGVtLXVpIj5PdGhlciBzZXR0aW5ncyDCtyBzY2hlbWF0aWMgcG9zaXRpb25zPC90ZXh0PgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMwIDIxNikiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+U29sPC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzAgMTE0KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5Sb3NzIDI0ODwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTcwIDI3NikiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+RXBzaWxvbiBFcmlkYW5pPC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDAgODQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPjYxIEN5Z25pIEE8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5MCAzOTYpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPkRlbHRhIFBhdm9uaXM8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0MCA0MDIpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPkhhZGVzPC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDAgMzc4KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5wIEVyaWRhbmkgQTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQwIDc4KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij4xMDcgUGlzY2l1bTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjMwIDUzNCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+TWljaGFlbDwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODUwIDUzNCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+Q2hhcnliZGlzPC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTAgNTM0KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5Hb2xnb3RoYTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzkwIDUzNCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+VHVycXVvaXNlPC90ZXh0PjwvZz48L3N2Zz4=" data-world-cs="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCI+CiAgICA8dGl0bGU+QXRsYXMgT2RoYWxlbsOpaG8gdmVzbcOtcnU8L3RpdGxlPgogICAgPGRlZnM+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2t5IiBjeD0iLjMyIiBjeT0iLjM0IiByPSIuOTUiPjxzdG9wIHN0b3AtY29sb3I9IiMyODQzNGYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzE0MjkzNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA5MTQxZiIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icGxhbmV0IiBjeD0iLjI4IiBjeT0iLjIiIHI9Ii44NSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YxZDdhNCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjYjc4OTY2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQzNTQ0Ii8+PC9yYWRpYWxHcmFkaWVudD4KICAgICAgPHJhZGlhbEdyYWRpZW50IGlkPSJzZWEiIGN4PSIuMjUiIGN5PSIuMiIgcj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiNjNWU2ZGMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzQ5ODM4ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE2Mzc0NSIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3VuIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmNmQ0Ii8+PHN0b3Agb2Zmc2V0PSIuNjUiIHN0b3AtY29sb3I9IiNlYmMyOTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhOTc2NTQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgICA8cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI3NSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEwMCAwSDBWNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzczOTNhMCIgb3BhY2l0eT0iLjE1Ii8+PC9wYXR0ZXJuPgogICAgPC9kZWZzPgogICAgPHN0eWxlPnRleHR7ZmlsbDojZjZlOGNmO2ZvbnQ6NjAwIDE5cHggR2VvcmdpYSxzZXJpZjt0ZXh0LWFuY2hvcjptaWRkbGU7cGFpbnQtb3JkZXI6c3Ryb2tlO3N0cm9rZTojMTQyODM1O3N0cm9rZS13aWR0aDo1cHg7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfTwvc3R5bGU+CiAgICA8cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjc2t5KSIvPjxyZWN0IHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0idXJsKCNncmlkKSIvPgogICAgPGcgZmlsbD0iI2U4ZGFjNSI+PGNpcmNsZSBjeD0iNDEiIGN5PSIyOSIgcj0iMS42IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMTMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNjc1IiBjeT0iMjU5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNDMiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjU5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjE5OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9Ijg5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijk2NSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNTcxIiBjeT0iNDE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMjExIiBjeT0iMTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTkzIiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyMjMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjExMSIgY3k9Ijg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iNzY1IiBjeT0iNDk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iNDQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI0MTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSI0MDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ5NSIgY3k9IjQ3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjU1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjI1IiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI3NDEiIGN5PSIxNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIzMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjExMyIgcj0iMS42IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIzNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI1OTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIxNTEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1MDUiIGN5PSI1ODkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4OTMiIGN5PSIzMjMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNzcxIiBjeT0iNDY5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyNjEiIGN5PSIyODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI3ODUiIGN5PSIxMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzNDMiIGN5PSI1ODMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjkzNSIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjU2MSIgY3k9IjM4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjIyMSIgY3k9IjMzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjI5OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNjQzIiBjeT0iMjkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0MDUiIGN5PSIzMTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIzNTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjQzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijg5NSIgY3k9IjUyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI3MjUiIGN5PSIyMDMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjY5MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjcyNSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjQ2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODk1IiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzEiIGN5PSI0NDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSIyMDEiIGN5PSIxODEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQwNSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjY0MyIgY3k9IjMyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iOTE1IiBjeT0iMTMzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMjIxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNTYxIiBjeT0iNDMxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTM1IiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMzQzIiBjeT0iMjMzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc4NSIgY3k9IjE3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjI2MSIgY3k9IjEzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc3MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjMxNSIgY3k9IjE0OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjE5MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNTA1IiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTUxIiBjeT0iMzU5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4MzEiIGN5PSI0ODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NDUiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjI5MyIgY3k9IjIwMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNzUiIGN5PSI0MDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI4OTEiIGN5PSIyOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijc0MSIgY3k9IjI4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjYyNSIgY3k9IjU1OSIgcj0iMS42IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iNTQzIiBjeT0iMjYzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0OTUiIGN5PSI1OTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSI0ODEiIGN5PSIzNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MDEiIGN5PSIxMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSI1MzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI2NDMiIGN5PSIzNzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijc2NSIgY3k9IjIzMyIgcj0iMS42IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iOTIxIiBjeT0iMTE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iMTExIiBjeT0iMzEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSI1NjkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI1OTMiIGN5PSI1MzMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg4NSIgY3k9IjUyMyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjIxMSIgY3k9IjUzOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjU3MSIgY3k9IjU4MSIgcj0iMS42IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTY1IiBjeT0iNDkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSIzOTMiIGN5PSIxNDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9Ijg1NSIgY3k9IjI2MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjM1MSIgY3k9IjQwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9Ijg4MSIgY3k9IjU4MSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjQ0NSIgY3k9IjE3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNDAzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjY3NSIgY3k9IjUzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMzQxIiBjeT0iMzI5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNDEiIGN5PSIzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijc3NSIgY3k9IjM1OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjU0MyIgY3k9IjExMyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMzQ1IiBjeT0iNDkzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iMTgxIiBjeT0iMjk5IiByPSIxLjYiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9Ijk1NSIgY3k9IjU4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijg5MyIgY3k9IjQ3MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iMzgzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iODcxIiBjeT0iMzE5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTExIiBjeT0iMjgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iOTg1IiBjeT0iMjY5IiByPSIxLjYiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI5MyIgY3k9IjI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iMzIzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PGNpcmNsZSBjeD0iNDExIiBjeT0iMzg5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iNjIxIiBjeT0iNDgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODY1IiBjeT0iNTk5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjQ4Ii8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTQzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NTUiIGN5PSIzMTMiIHI9IjEuNiIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjgwMSIgY3k9IjUwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC4yNCIvPjxjaXJjbGUgY3g9IjE4MSIgY3k9IjEzMSIgcj0iMC44NSIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjU5NSIgY3k9IjM3OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNTMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjUyNSIgY3k9IjM1MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNzkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI1OTEiIGN5PSI0MzEiIHI9IjEuNiIgb3BhY2l0eT0iMC4zNiIvPjxjaXJjbGUgY3g9IjE3NSIgY3k9IjIwOSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9Ijc5MyIgY3k9IjEzIiByPSIwLjg1IiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSI0NDMiIHI9IjAuODUiIG9wYWNpdHk9IjAuNzIiLz48Y2lyY2xlIGN4PSIxMzEiIGN5PSIyOTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuMjQiLz48Y2lyY2xlIGN4PSI4NTEiIGN5PSIxODEiIHI9IjAuODUiIG9wYWNpdHk9IjAuMzYiLz48Y2lyY2xlIGN4PSI2MDUiIGN5PSI4OSIgcj0iMC44NSIgb3BhY2l0eT0iMC40OCIvPjxjaXJjbGUgY3g9IjM5MyIgY3k9IjIzIiByPSIxLjYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjIxNSIgY3k9IjU4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC43MiIvPjxjaXJjbGUgY3g9IjcxIiBjeT0iNTY5IiByPSIwLjg1IiBvcGFjaXR5PSIwLjI0Ii8+PGNpcmNsZSBjeD0iOTYxIiBjeT0iNTgxIiByPSIwLjg1IiBvcGFjaXR5PSIwLjM2Ii8+PGNpcmNsZSBjeD0iODg1IiBjeT0iMTkiIHI9IjAuODUiIG9wYWNpdHk9IjAuNDgiLz48Y2lyY2xlIGN4PSI4NDMiIGN5PSI4MyIgcj0iMC44NSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iODM1IiBjeT0iMTczIiByPSIwLjg1IiBvcGFjaXR5PSIwLjcyIi8+PC9nPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjE2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjI4MCIgcj0iMjQwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3Nzk0OWMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlLWRhc2hhcnJheT0iMiA2Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMjgwIiByPSIzMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3OTQ5YyIgb3BhY2l0eT0iLjE4IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSIyODAiIHI9IjQwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzc5NDljIiBvcGFjaXR5PSIuMTgiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNiIvPgogICAgPHBhdGggZD0iTTMyIDU0VjMyaDIzbTg5MCAwaDIzdjIyTTMyIDU0NnYyMmgyM204OTAgMGgyM3YtMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M2YWM4MCIgb3BhY2l0eT0iLjY1Ii8+CiAgICA8cGF0aCBkPSJNMzIgNDc0aDkzNiIgc3Ryb2tlPSIjOGI5ZGEwIiBvcGFjaXR5PSIuNiIvPjx0ZXh0IHg9IjUwMCIgeT0iNTAxIiBzdHlsZT0iZm9udDoxNnB4IHN5c3RlbS11aSI+RGFsxaHDrSBkxJtqacWhdMSbIMK3IHNjaGVtYXRpY2vDqSBwb2xvaHk8L3RleHQ+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzAgMjE2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5TbHVuY2U8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzMCAxMTQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPlJvc3MgMjQ4PC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzAgMjc2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5FcHNpbG9uIEVyaWRhbmk8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0MCA4NCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+NjEgQ3lnbmkgQTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwIDM5NikiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+RGVsdGEgUGF2b25pczwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQwIDQwMikiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+SMOhZGVzPC90ZXh0PjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NDAgMzc4KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij5wIEVyaWRhbmkgQTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODQwIDc4KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFhYTZjIiBvcGFjaXR5PSIuNSIvPjxjaXJjbGUgcj0iNCIgZmlsbD0iI2ZmZTliMiIvPjx0ZXh0IHk9IjI5Ij4xMDcgUGlzY2l1bTwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjMwIDUzNCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+TWljaGFlbDwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODUwIDUzNCkiPjxjaXJjbGUgcj0iMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2QxYWE2YyIgb3BhY2l0eT0iLjUiLz48Y2lyY2xlIHI9IjQiIGZpbGw9IiNmZmU5YjIiLz48dGV4dCB5PSIyOSI+Q2hhcnliZGE8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MCA1MzQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPkdvbGdvdGE8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5MCA1MzQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMWFhNmMiIG9wYWNpdHk9Ii41Ii8+PGNpcmNsZSByPSI0IiBmaWxsPSIjZmZlOWIyIi8+PHRleHQgeT0iMjkiPlR1cnF1b2lzZTwvdGV4dD48L2c+PC9zdmc+" alt="Atlas of Revelation Space" draggable="false">
+          <svg class="route" id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="pinLayer"></div>
+        </div>
+        <div class="map-ctrls">
+          <button id="zin" data-i18n-title="zoom_in" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="zout" data-i18n-title="zoom_out" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="zreset" data-i18n-title="zoom_reset" title="Frame the route" aria-label="Frame the route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button id="zworld" data-i18n-title="zoom_world" title="Show whole atlas" aria-label="Show whole atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.5" ry="8"/><path d="M4 12h16"/></svg></button>
+        </div>
+      </div>
+      <div class="mapstrip" id="mapstrip"></div>
+      <p class="map-hint" data-i18n="map_hint">Drag to pan. Select a numbered stop to explore it.</p>
+      <div class="place-panel empty" id="placePanel">Klikni na zastávku pod mapou a mapa tě k ní zaveze.</div>
+    </section>
+
+    <!-- KAPITOLY -->
+    <section class="view" id="view-kapitoly"><div id="chapters"></div></section>
+
+    <!-- POSTAVY -->
+    <section class="view" id="view-postavy">
+      <div class="subseg" id="subseg">
+        <button data-sub="galerie" class="on" data-i18n="subseg_gallery">Galerie</button>
+        <button data-sub="vztahy" data-i18n="subseg_relations">Vztahy</button>
+      </div>
+      <div id="sub-galerie">
+        <p class="charhint" id="charHint"></p>
+        <div class="char-grid" id="charGrid"></div>
+      </div>
+      <div id="sub-vztahy" hidden>
+        <p class="charhint" id="relHint"></p>
+        <div id="relations"></div>
+      </div>
+    </section>
+
+    <!-- SVĚT -->
+    <section class="view" id="view-svet">
+      <p class="charhint" data-i18n="world_intro">Malá encyklopedie světa — hoď děti do obrazu. V režimu Děti se odkrývá postupně: co by prozradilo děj, zůstává skryté, dokud k tomu nedočtete.</p>
+      <div id="world"></div>
+    </section>
+
+    <details class="info">
+      <summary data-i18n="info_summary">Jak to funguje · o jménech</summary>
+      <p data-i18n-html="info_modes"><b>Dva režimy.</b> <i>Rodiče</i> = příprava na čtení (shrnutí, na co se zaměřit, otázky pro děti, „metr strašidelnosti“). <i>Děti</i> = bez spoilerů, jen to, co jste už četli, plus kvízy a sbírání postav.</p>
+      <p data-i18n-html="info_unlock"><b>Odemykání.</b> U každé kapitoly klikni na <i>Přečteno</i> — tím se na mapě posune „Tady jsme“, přibudou míle a odemknou se nové postavy a místa. Postup se ukládá v prohlížeči.</p>
+      <p data-i18n-html="info_names"><b>Names.</b> The guide uses names from the selected language’s edition.</p>
+    </details>
+    <p class="foot" data-i18n="footer">Postaveno s láskou k předčítání · v1</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ===== icons =====
+  var IC = {
+    town:'<path d="M4 20h16M6 20v-8l6-4 6 4v8M10 20v-4h4v4"/>',
+    forest:'<path d="M12 3l5 8H7zM12 8l6 9H6zM12 17v3"/>',
+    mountain:'<path d="M3 19l6-11 4 6 3-5 5 10z"/>',
+    water:'<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/>',
+    star:'<path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16.9 6.8 19l1.4-5.9L3.6 9.1l6-.5z"/>',
+    ring:'<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="4"/>',
+    hobit:'<circle cx="12" cy="12" r="8"/><circle cx="15" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+    carodej:'<path d="M12 3L7 19h10zM5 19h14"/><circle cx="12" cy="12.5" r=".9" fill="currentColor" stroke="none"/>',
+    clovek:'<path d="M12 3v10M9.5 13h5M12 13v6M12 19l-1.4 1M12 19l1.4 1"/>',
+    elf:'<path d="M6 18C6 10 12 5 19 5c0 7-5 13-13 13z"/><path d="M7 17c3-3 6-6 9-8"/>',
+    trpaslik:'<path d="M9 4v16"/><path d="M9 6c4 0 7 2 7 4.5S13 15 9 15"/>',
+    eye:'<path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><ellipse cx="12" cy="12" rx="1.5" ry="3.6" fill="currentColor" stroke="none"/>',
+    wraith:'<path d="M12 3c-3.4 0-5.4 3-5.4 7v10h10.8V10c0-4-2-7-5.4-7z"/><path d="M9.4 11.4l1.4 1.2M14.6 11.4l-1.4 1.2"/>',
+    flame:'<path d="M12 3c1 4-3 5-3 9a3 3 0 006 0c0-2-1-3-1.2-4.5C16 9 17 11 17 13a5 5 0 01-10 0c0-5 3-6 5-10z"/>',
+    orc:'<path d="M6 10c0-3 2.7-5 6-5s6 2 6 5c0 4-3 7-6 7s-6-3-6-7z"/><path d="M9.3 10.5h.01M14.7 10.5h.01"/><path d="M10 14l2 1 2-1"/>',
+    scroll:'<path d="M7 4h9a2 2 0 012 2v12a2 2 0 01-2 2H8a2 2 0 01-2-2V6"/><path d="M6 6a2 2 0 002 2h2"/><path d="M10 11h5M10 14h5"/>',
+    lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+    sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>',
+    moon:'<path d="M20 14.5A8 8 0 019.5 4 7 7 0 1020 14.5z"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    check:'<path d="M4 12l5 5L20 6"/>',
+    crown:'<path d="M4 18h16M5 18l-1-9 5 3 3-6 3 6 5-3-1 9z"/>',
+    sword:'<path d="M14.5 3.5L20 9l-8.5 8.5-4-4zM7 15l2 2M4 20l3-3M3 21l2-2"/>',
+    deck:'<rect x="4" y="3" width="10" height="15" rx="1.5" transform="rotate(-8 9 10)"/><rect x="9" y="5" width="10" height="15" rx="1.5" transform="rotate(7 14 12)"/><path d="M14 10l1.4 2.6L18 14l-2.6 1.4L14 18l-1.4-2.6L10 14l2.6-1.4z"/>',
+    warren:'<path d="M3 12c2-5 5-7 9-7s7 2 9 7c-2 5-5 7-9 7s-7-2-9-7z"/><path d="M6 12c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5c-1.5 3-3.5 4.5-6 4.5S7.5 15 6 12z"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+    moon:'<path d="M20 14.5A8 8 0 019.5 4 7 7 0 1020 14.5z"/>',
+    tower:'<path d="M8 21V8l4-3 4 3v13M5 21h14M10 21v-5h4v5M10 11h4"/>',
+    chain:'<path d="M9 8a3 3 0 014.2 0l1.8 1.8a3 3 0 01-4.2 4.2L9 12.2M15 16a3 3 0 01-4.2 0l-1.8-1.8a3 3 0 014.2-4.2l1.8 1.8"/>',
+    spire:'<path d="M12 2l3 19H9zM6 21h12M12 8v8"/>',
+    hound:'<path d="M4 17c1-5 4-8 8-8 3 0 5 1 7 4l1 4M5 17l-2 3M9 17l-1 3M19 17l2 3M15 17l1 3M9 10l-2-3M15 10l2-3"/>',
+    dragon:'<path d="M3 18c4-1 6-4 7-8 2 3 5 4 8 3-1 3-4 5-7 5l-2 2M10 10L7 5l4 2 1 3M14 13l3-2"/>',
+    kchain:'<path d="M5 19c1-5 3-8 7-8s6 3 7 8M7 11l-2-4 4 1M17 11l2-4-4 1M9 7h6M12 3v4M8 19v2M16 19v2"/>',
+    jaghut:'<path d="M6 20c0-6 2-10 6-10s6 4 6 10M9 8l-1-4 4 2 4-2-1 4M9 14h.01M15 14h.01"/>',
+    imass:'<path d="M7 21V8l5-4 5 4v13M9 21v-6h6v6M9 10h6M12 4v2"/>',
+    tiste:'<path d="M12 3l2 5 4 1-3 3 1 5-4-2-4 2 1-5-3-3 4-1zM8 21h8"/>',
+    soletaken:'<path d="M4 18c2-4 5-6 8-6s6 2 8 6M7 12l-2-4 4 1M17 12l2-4-4 1M9 18l-1 3M15 18l1 3"/>',
+    god:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+    ascendant:'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.5 6.2L12 16.7 6.5 20l1.5-6.2-5-4.3 6.5-.5z"/>',
+    malazan:'<path d="M4 20h16M6 20V9l6-4 6 4v11M9.5 20v-5h5v5M12 2v3"/>',
+    human:'<circle cx="12" cy="7" r="3"/><path d="M5 21c.5-4.5 3.2-7 7-7s6.5 2.5 7 7"/>',
+    forkrul:'<path d="M6 4l6 6 6-6M6 20l6-6 6 6M12 10v4"/>',
+    mask:'<path d="M5 6c2-2 4-2 7 0 3-2 5-2 7 0v6c0 5-3 8-7 10-4-2-7-5-7-10z"/><path d="M9 10h.01M15 10h.01M9.5 14c1.5 1 3.5 1 5 0"/>',
+    book:'<path d="M4 5c2-1 5-1 8 1 3-2 6-2 8-1v14c-2-1-5-1-8 1-3-2-6-2-8-1z"/><path d="M12 7v13"/>'
+  };
+  function icon(name,cls){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'+(cls?' class="'+cls+'"':'')+'>'+(IC[name]||IC.star)+'</svg>';}
+
+  // ===== shared saga cast (injected at build time; defines CAST + VOLBOOKS) =====
+  var CAST = [{"id":"swift","name":{"en":"Richard Swift","cs":"Richard Swift"},"en":"Richard Swift","race":"human","rlab":{"en":"Puzzle solver","cs":"Luštitel"},"ic":"human","intro":{"vol":9,"gi":1},"kid":{"en":"Richard tells the story of the Spire with the advantage of hindsight. As a young man he measured himself against Roland Childe.","cs":"Richard vypráví o věži s výhodou zpětného pohledu. V mládí poměřoval své schopnosti s Rolandem Childem."},"dad":{"en":"Richard tells the story of the Spire with the advantage of hindsight. As a young man he measured himself against Roland Childe.","cs":"Richard vypráví o věži s výhodou zpětného pohledu. V mládí poměřoval své schopnosti s Rolandem Childem."},"arc":{"beats":[{"vol":9,"gi":1,"text":{"en":"He accepts an invitation from his old rival.","cs":"Přijme pozvání od dávného soupeře."}},{"vol":9,"gi":3,"text":{"en":"He has left the Spire, but he still organises his life around it.","cs":"Věž opustil, ale jeho život se kolem ní stále točí."}}]}},{"id":"childe","name":{"en":"Roland Childe","cs":"Roland Childe"},"en":"Roland Childe","race":"human","rlab":{"en":"Expedition leader","cs":"Vedoucí výpravy"},"ic":"spire","intro":{"vol":9,"gi":1},"kid":{"en":"Childe has the money to transport a team to Golgotha and a taste for problems with a great deal at stake.","cs":"Childe má prostředky na dopravu skupiny na Golgotu a zálibu v úlohách, při nichž je hodně v sázce."},"dad":{"en":"Childe has the money to transport a team to Golgotha and a taste for problems with a great deal at stake.","cs":"Childe má prostředky na dopravu skupiny na Golgotu a zálibu v úlohách, při nichž je hodně v sázce."},"arc":null},{"id":"trintignant","name":{"en":"Dr Trintignant","cs":"Doktor Trintignant"},"en":"Dr Trintignant","race":"human","rlab":{"en":"Surgeon","cs":"Chirurg"},"ic":"human","intro":{"vol":9,"gi":2},"kid":{"en":"The expedition’s surgeon regards a human body as something he can redesign to meet a problem.","cs":"Výpravu doprovází chirurg, který lidské tělo pokládá za něco, co může přestavět podle požadavků úlohy."},"dad":{"en":"The expedition’s surgeon regards a human body as something he can redesign to meet a problem.","cs":"Výpravu doprovází chirurg, který lidské tělo pokládá za něco, co může přestavět podle požadavků úlohy."},"arc":null},{"id":"naqi","name":{"en":"Naqi Okpik","cs":"Naqi Okpik"},"en":"Naqi Okpik","race":"human","rlab":{"en":"Researcher","cs":"Badatelka"},"ic":"globe","intro":{"vol":9,"gi":4},"kid":{"en":"Naqi studies a sea whose activity can be measured from the shore and experienced directly by swimming in it. Those two ways of knowing it rarely agree.","cs":"Naqi zkoumá moře, jehož činnost lze měřit ze břehu i zažít při plavání. Tyto dva způsoby poznávání se málokdy shodují."},"dad":{"en":"Naqi studies a sea whose activity can be measured from the shore and experienced directly by swimming in it. Those two ways of knowing it rarely agree.","cs":"Naqi zkoumá moře, jehož činnost lze měřit ze břehu i zažít při plavání. Tyto dva způsoby poznávání se málokdy shodují."},"arc":{"beats":[{"vol":9,"gi":4,"text":{"en":"She comes home from a dive alone.","cs":"Z ponoru se vrátí sama."}},{"vol":9,"gi":6,"text":{"en":"She chooses to enter the ocean that has kept her sister.","cs":"Rozhodne se vstoupit do oceánu, který v sobě uchoval její sestru."}}]}},{"id":"mina","name":{"en":"Mina Okpik","cs":"Mina Okpik"},"en":"Mina Okpik","race":"human","rlab":{"en":"Researcher","cs":"Badatelka"},"ic":"human","intro":{"vol":9,"gi":4},"kid":{"en":"Naqi’s sister shares her interest in the sea. What one sister can experience, the other may only be able to witness.","cs":"S Naqi ji kromě sesterského pouta pojí i zájem o moře. Co může jedna sestra prožít, tomu druhá někdy může jen přihlížet."},"dad":{"en":"Naqi’s sister shares her interest in the sea. What one sister can experience, the other may only be able to witness.","cs":"S Naqi ji kromě sesterského pouta pojí i zájem o moře. Co může jedna sestra prožít, tomu druhá někdy může jen přihlížet."},"arc":null}];
+  var VOLBOOKS = {"9":[{"label":"I","count":3,"title":{"en":"Diamond Dogs","cs":"Diamond Dogs"}},{"label":"II","count":3,"title":{"en":"Turquoise Days","cs":"Turquoise Days"}}]};
+  var ROUTES = [{"vol":9,"color":"#937047","pts":[[57,46,1],[15,89,2],[15,89,3],[39,89,4],[39,89,5],[39,89,6]]}];
+  // ===== per-book data (injected at build time) =====
+  var BOOK = {"meta":{"vol":9,"slug":"diamond-dogs-turquoise-days","key":"revelation_space_diamond-dogs-turquoise-days"},"ui":{"en":{"brand_sub":"Diamond Dogs, Turquoise Days · Two novellas · 2003","info_summary":"Reading order and guide notes","info_names":"\u003cb>Reading alongside the book.\u003c/b> Each novel has six movements. Mark one as read when you reach its scene. The badges follow each series separately. The diamond marks Chasm City and S marks the short fiction. See World for reading order and other editions.","map_hint":"Follow the numbered scenes in reading order. The globe opens the schematic star atlas.","map_current":"Reading order","h_whats_next":"As you read"},"cs":{"brand_sub":"Diamond Dogs, Turquoise Days · Dvě novely · 2003","info_summary":"Pořadí četby a poznámky k průvodci","info_names":"\u003cb>Při četbě.\u003c/b> Každý román má šest částí. Část označ jako přečtenou, až k příslušné scéně dojdeš. Číslování odpovídá pořadí v jednotlivých cyklech. Kosočtverec označuje Kalderu, písmeno S krátké prózy. Pořadí četby a další vydání najdeš v části Svět.","map_hint":"Čísla sledují pořadí scén v knize. Tlačítkem s glóbem otevřeš schematický atlas hvězd.","map_current":"Pořadí četby","h_whats_next":"Při četbě"}},"CH":[{"book":1,"n":1,"title":{"en":"The invitation","cs":"Pozvání"},"en":"The invitation","fear":2,"sum":{"en":"Richard Swift meets Roland Childe again in Chasm City. Once they competed over puzzles. Now Roland has found a tower on another world and offers Richard a place on the expedition to find what lies at its top.","cs":"Richard Swift se v Kaldeře znovu setká s Rolandem Childem. Kdysi spolu soupeřili v řešení hádanek. Teď Roland objevil na jiném světě věž a nabízí Richardovi místo ve výpravě, která má zjistit, co je na jejím vrcholu."},"focus":{"en":["Listen for the old rivalry in a friendly invitation."],"cs":["V přátelském pozvání naslouchej ozvěnám dávného soupeření."]},"q":{"en":["Does Richard want the answer or the chance to beat Roland to it?"],"cs":["Chce Richard najít odpověď, nebo především předstihnout Rolanda?"]},"fearnote":{"en":"Unease and obsession.","cs":"Neklid a posedlost."},"teaser":{"en":"Listen for the old rivalry in a friendly invitation.","cs":"V přátelském pozvání naslouchej ozvěnám dávného soupeření."},"quiz":{"en":[["Who invites Richard?",["Roland Childe","Nevil Clavain","Naqi Okpik"],0]],"cs":[["Kdo pozve Richarda?",["Roland Childe","Nevil Clavain","Naqi Okpik"],0]]}},{"book":1,"n":2,"title":{"en":"A door with a question","cs":"Dveře s otázkou"},"en":"A door with a question","fear":5,"sum":{"en":"Each chamber of the Blood Spire sets a problem and allows less time to solve it. A wrong answer costs flesh. Dr Trintignant can alter the explorers to make them faster, and his successes make refusing the next operation harder.","cs":"Každá komnata Krvavé věže klade úlohu a nechává méně času na řešení. Za chybu se platí vlastním tělem. Doktor Trintignant umí průzkumníky zrychlit a po každém úspěchu je těžší odmítnout další zákrok."},"focus":{"en":["Notice when a technical improvement changes a person’s sense of what is acceptable."],"cs":["Sleduj, kdy technické vylepšení změní i představu člověka o tom, co je přijatelné."]},"q":{"en":["Who sets the price of continuing, the tower or the expedition?"],"cs":["Kdo určuje cenu dalšího postupu, věž, nebo výprava?"]},"fearnote":{"en":"Graphic surgery and mutilation.","cs":"Podrobné popisy operací a zmrzačení."},"teaser":{"en":"Notice when a technical improvement changes a person’s sense of what is acceptable.","cs":"Sleduj, kdy technické vylepšení změní i představu člověka o tom, co je přijatelné."},"quiz":{"en":[["What grows shorter inside the tower?",["The journey home","Time to answer","The list of riddles"],1]],"cs":[["Co se ve věži zkracuje?",["Cesta domů","Čas na odpověď","Seznam hádanek"],1]]}},{"book":1,"n":3,"title":{"en":"The way back","cs":"Zpáteční cesta"},"en":"The way back","fear":5,"sum":{"en":"The dead explorers in the tower are copies of Childe. Richard turns back, but the surgeon who could have reversed his changes is gone. Back home he books another passage, still unable to put the unanswered question away.","cs":"Mrtví průzkumníci ve věži jsou Childeovy kopie. Richard se vrátí, ale chirurg, který ho mohl proměnit zpět, už nežije. Ani doma se Richard nezbaví nezodpovězené otázky a zamluví si další let."},"focus":{"en":["Compare the cost of turning around at the first door and the last."],"cs":["Porovnej cenu návratu u prvních a u posledních dveří."]},"q":{"en":["At what point would leaving have counted as winning?"],"cs":["Kdy by bylo možné považovat odchod za vítězství?"]},"fearnote":{"en":"Irreversible surgery and death.","cs":"Nevratné tělesné zásahy a smrt."},"teaser":{"en":"Compare the cost of turning around at the first door and the last.","cs":"Porovnej cenu návratu u prvních a u posledních dveří."},"quiz":{"en":[["Whose copies preceded the expedition?",["Swift’s","Trintignant’s","Childe’s"],2]],"cs":[["Čí kopie předcházely výpravu?",["Swiftovy","Trintignantovy","Childeovy"],2]]}},{"book":2,"n":1,"title":{"en":"Two sisters in the water","cs":"Dvě sestry ve vodě"},"en":"Two sisters in the water","fear":4,"sum":{"en":"Naqi and Mina Okpik study the Pattern Jugglers of Turquoise. After a swim only Naqi comes back ashore. For Naqi, the possibility that the sea has retained her sister makes every later dive personal.","cs":"Naqi a Mina Okpikovy studují Přetvářeče na planetě Turquoise. Z jednoho ponoru se vrátí na břeh jen Naqi. Možnost, že moře uchovalo její sestru, dává pro Naqi každému dalšímu ponoru osobní význam."},"focus":{"en":["Watch how a scientist describes an experience she cannot repeat."],"cs":["Všímej si, jak vědkyně popisuje zkušenost, kterou nemůže zopakovat."]},"q":{"en":["What would count as evidence that a person is still present in the water?"],"cs":["Co by bylo důkazem, že ve vodě dál přebývá člověk?"]},"fearnote":{"en":"Loss of a sibling.","cs":"Ztráta sourozence."},"teaser":{"en":"Watch how a scientist describes an experience she cannot repeat.","cs":"Všímej si, jak vědkyně popisuje zkušenost, kterou nemůže zopakovat."},"quiz":{"en":[["Who returns to shore?",["Naqi","Mina","Both sisters"],0]],"cs":[["Kdo se vrátí na břeh?",["Naqi","Mina","Obě sestry"],0]]}},{"book":2,"n":2,"title":{"en":"Visitors at the Moat","cs":"Návštěvníci na stanici"},"en":"Visitors at the Moat","fear":4,"sum":{"en":"The passengers of Voice of Evening ask to study the sea. They want access to the Moat, where local scientists can work on isolated Juggler samples. Once ashore, the visitors turn a request for cooperation into a seizure of the station.","cs":"Cestující z lodi Voice of Evening žádají o možnost prozkoumat moře. Chtějí na stanici, kde mohou místní vědci odděleně studovat vzorky Přetvářečů. Po příjezdu promění žádost o spolupráci v násilné obsazení pracoviště."},"focus":{"en":["Watch who asks permission and who is in a position to refuse it."],"cs":["Sleduj, kdo žádá o svolení a kdo je vůbec může odmítnout."]},"q":{"en":["Who can give a visitor permission to enter a living archive?"],"cs":["Kdo může návštěvníkovi udělit souhlas ke vstupu do živého archivu?"]},"fearnote":{"en":"Violence at a research station.","cs":"Násilí na výzkumné stanici."},"teaser":{"en":"Watch who asks permission and who is in a position to refuse it.","cs":"Sleduj, kdo žádá o svolení a kdo je vůbec může odmítnout."},"quiz":{"en":[["What is the Moat used for?",["Counting votes","Juggler research","Ship repairs"],1]],"cs":[["K čemu slouží stanice?",["Ke sčítání hlasů","K výzkumu Přetvářečů","K opravám lodí"],1]]}},{"book":2,"n":3,"title":{"en":"The final swim","cs":"Poslední ponor"},"en":"The final swim","fear":5,"sum":{"en":"The visitors mean to copy their dead leader out of the sea. Naqi learns that stopping them by destroying the archive would also destroy what remains of Mina. The ocean survives the attack, turns against the settlements, and receives Naqi on her last swim.","cs":"Návštěvníci chtějí z moře zkopírovat svého mrtvého vůdce. Naqi zjistí, že zničením archivu by zahubila i to, co zůstalo z Miny. Oceán útok přežije, obrátí se proti osadám a přijme Naqi při jejím posledním ponoru."},"focus":{"en":["Keep the sea’s own interests in view as the human plans unfold."],"cs":["Vedle lidských plánů sleduj také zájmy samotného moře."]},"q":{"en":["How does Naqi’s last swim change the meaning of the first one?"],"cs":["Jak Naqin poslední ponor změní význam toho prvního?"]},"fearnote":{"en":"Deaths at sea and destruction of settlements.","cs":"Úmrtí na moři a ničení osad."},"teaser":{"en":"Keep the sea’s own interests in view as the human plans unfold.","cs":"Vedle lidských plánů sleduj také zájmy samotného moře."},"quiz":{"en":[["Whose mind do the visitors seek?",["Mina’s","Childe’s","Their dead leader’s"],2]],"cs":[["Čí mysl návštěvníci hledají?",["Mininu","Childeovu","Svého mrtvého vůdce"],2]]}}],"PLACES":[{"id":"stop-1","gi":1,"name":{"en":"Chasm City","cs":"Kaldera"},"en":"Chasm City","ic":"tower","region":[21,31],"x":57,"y":46,"dad":{"en":"A city built around a great fissure on Yellowstone. Its streets and towers make a vertical landscape.","cs":"Město vybudované kolem obrovské průrvy na Žlutozemi. Jeho ulice a věže tvoří krajinu rozvrstvenou do výšky."},"kid":{"en":"A city built around a great fissure on Yellowstone. Its streets and towers make a vertical landscape.","cs":"Město vybudované kolem obrovské průrvy na Žlutozemi. Jeho ulice a věže tvoří krajinu rozvrstvenou do výšky."}},{"id":"stop-2","gi":2,"name":{"en":"Blood Spire","cs":"Krvavá věž"},"en":"Blood Spire","ic":"tower","region":[67,19],"x":15,"y":89,"dad":{"en":"A solitary alien structure on Golgotha. Much of its history has to be read from what visitors have left at the doors.","cs":"Osamělá mimozemská stavba na Golgotě. Její minulost se musí vyčíst z toho, co návštěvníci zanechali u dveří."},"kid":{"en":"A solitary alien structure on Golgotha. Much of its history has to be read from what visitors have left at the doors.","cs":"Osamělá mimozemská stavba na Golgotě. Její minulost se musí vyčíst z toho, co návštěvníci zanechali u dveří."}},{"id":"stop-3","gi":3,"name":{"en":"Blood Spire","cs":"Krvavá věž"},"en":"Blood Spire","ic":"tower","region":[67,19],"x":15,"y":89,"dad":{"en":"A solitary alien structure on Golgotha. Much of its history has to be read from what visitors have left at the doors.","cs":"Osamělá mimozemská stavba na Golgotě. Její minulost se musí vyčíst z toho, co návštěvníci zanechali u dveří."},"kid":{"en":"A solitary alien structure on Golgotha. Much of its history has to be read from what visitors have left at the doors.","cs":"Osamělá mimozemská stavba na Golgotě. Její minulost se musí vyčíst z toho, co návštěvníci zanechali u dveří."}},{"id":"stop-4","gi":4,"name":{"en":"Turquoise","cs":"Turquoise"},"en":"Turquoise","ic":"globe","region":[79,62],"x":39,"y":89,"dad":{"en":"Human settlements share this ocean world with the Pattern Jugglers. A boat and a swimmer encounter quite different worlds here.","cs":"Lidská sídla sdílejí tuto oceánskou planetu s Přetvářeči. Z paluby člunu vypadá svět docela jinak než pod hladinou."},"kid":{"en":"Human settlements share this ocean world with the Pattern Jugglers. A boat and a swimmer encounter quite different worlds here.","cs":"Lidská sídla sdílejí tuto oceánskou planetu s Přetvářeči. Z paluby člunu vypadá svět docela jinak než pod hladinou."}},{"id":"stop-5","gi":5,"name":{"en":"The Moat","cs":"Výzkumná stanice"},"en":"The Moat","ic":"sun","region":[34,73],"x":39,"y":89,"dad":{"en":"A research installation in the Juggler sea. Its boundary lets scientists compare an isolated sample with the ocean beyond.","cs":"Výzkumná stanice v moři Přetvářečů. Její hranice umožňuje porovnat oddělený vzorek s volným oceánem."},"kid":{"en":"A research installation in the Juggler sea. Its boundary lets scientists compare an isolated sample with the ocean beyond.","cs":"Výzkumná stanice v moři Přetvářečů. Její hranice umožňuje porovnat oddělený vzorek s volným oceánem."}},{"id":"stop-6","gi":6,"name":{"en":"Turquoise","cs":"Turquoise"},"en":"Turquoise","ic":"globe","region":[79,62],"x":39,"y":89,"dad":{"en":"Human settlements share this ocean world with the Pattern Jugglers. A boat and a swimmer encounter quite different worlds here.","cs":"Lidská sídla sdílejí tuto oceánskou planetu s Přetvářeči. Z paluby člunu vypadá svět docela jinak než pod hladinou."},"kid":{"en":"Human settlements share this ocean world with the Pattern Jugglers. A boat and a swimmer encounter quite different worlds here.","cs":"Lidská sídla sdílejí tuto oceánskou planetu s Přetvářeči. Z paluby člunu vypadá svět docela jinak než pod hladinou."}}],"ILLUS":{},"SCENES":{},"KIDSUM":{"1":{"en":["Richard Swift meets Roland Childe again in Chasm City. Once they competed over puzzles. Now Roland has found a tower on another world and offers Richard a place on the expedition to find what lies at its top."],"cs":["Richard Swift se v Kaldeře znovu setká s Rolandem Childem. Kdysi spolu soupeřili v řešení hádanek. Teď Roland objevil na jiném světě věž a nabízí Richardovi místo ve výpravě, která má zjistit, co je na jejím vrcholu."]},"2":{"en":["Each chamber of the Blood Spire sets a problem and allows less time to solve it. A wrong answer costs flesh. Dr Trintignant can alter the explorers to make them faster, and his successes make refusing the next operation harder."],"cs":["Každá komnata Krvavé věže klade úlohu a nechává méně času na řešení. Za chybu se platí vlastním tělem. Doktor Trintignant umí průzkumníky zrychlit a po každém úspěchu je těžší odmítnout další zákrok."]},"3":{"en":["The dead explorers in the tower are copies of Childe. Richard turns back, but the surgeon who could have reversed his changes is gone. Back home he books another passage, still unable to put the unanswered question away."],"cs":["Mrtví průzkumníci ve věži jsou Childeovy kopie. Richard se vrátí, ale chirurg, který ho mohl proměnit zpět, už nežije. Ani doma se Richard nezbaví nezodpovězené otázky a zamluví si další let."]},"4":{"en":["Naqi and Mina Okpik study the Pattern Jugglers of Turquoise. After a swim only Naqi comes back ashore. For Naqi, the possibility that the sea has retained her sister makes every later dive personal."],"cs":["Naqi a Mina Okpikovy studují Přetvářeče na planetě Turquoise. Z jednoho ponoru se vrátí na břeh jen Naqi. Možnost, že moře uchovalo její sestru, dává pro Naqi každému dalšímu ponoru osobní význam."]},"5":{"en":["The passengers of Voice of Evening ask to study the sea. They want access to the Moat, where local scientists can work on isolated Juggler samples. Once ashore, the visitors turn a request for cooperation into a seizure of the station."],"cs":["Cestující z lodi Voice of Evening žádají o možnost prozkoumat moře. Chtějí na stanici, kde mohou místní vědci odděleně studovat vzorky Přetvářečů. Po příjezdu promění žádost o spolupráci v násilné obsazení pracoviště."]},"6":{"en":["The visitors mean to copy their dead leader out of the sea. Naqi learns that stopping them by destroying the archive would also destroy what remains of Mina. The ocean survives the attack, turns against the settlements, and receives Naqi on her last swim."],"cs":["Návštěvníci chtějí z moře zkopírovat svého mrtvého vůdce. Naqi zjistí, že zničením archivu by zahubila i to, co zůstalo z Miny. Oceán útok přežije, obrátí se proti osadám a přijme Naqi při jejím posledním ponoru."]}},"KIDINTRO":{"1":{"en":["The first three movements follow Richard Swift. The last three follow Naqi Okpik in a second novella.","Listen for the old rivalry in a friendly invitation."],"cs":["První tři části sledují Richarda Swifta. Poslední tři patří Naqi Okpik z druhé novely.","V přátelském pozvání naslouchej ozvěnám dávného soupeření."]},"2":{"en":["Richard Swift meets Roland Childe again in Chasm City. Once they competed over puzzles. Now Roland has found a tower on another world and offers Richard a place on the expedition to find what lies at its top.","Notice when a technical improvement changes a person’s sense of what is acceptable."],"cs":["Richard Swift se v Kaldeře znovu setká s Rolandem Childem. Kdysi spolu soupeřili v řešení hádanek. Teď Roland objevil na jiném světě věž a nabízí Richardovi místo ve výpravě, která má zjistit, co je na jejím vrcholu.","Sleduj, kdy technické vylepšení změní i představu člověka o tom, co je přijatelné."]},"3":{"en":["Each chamber of the Blood Spire sets a problem and allows less time to solve it. A wrong answer costs flesh. Dr Trintignant can alter the explorers to make them faster, and his successes make refusing the next operation harder.","Compare the cost of turning around at the first door and the last."],"cs":["Každá komnata Krvavé věže klade úlohu a nechává méně času na řešení. Za chybu se platí vlastním tělem. Doktor Trintignant umí průzkumníky zrychlit a po každém úspěchu je těžší odmítnout další zákrok.","Porovnej cenu návratu u prvních a u posledních dveří."]},"4":{"en":["The dead explorers in the tower are copies of Childe. Richard turns back, but the surgeon who could have reversed his changes is gone. Back home he books another passage, still unable to put the unanswered question away.","Watch how a scientist describes an experience she cannot repeat."],"cs":["Mrtví průzkumníci ve věži jsou Childeovy kopie. Richard se vrátí, ale chirurg, který ho mohl proměnit zpět, už nežije. Ani doma se Richard nezbaví nezodpovězené otázky a zamluví si další let.","Všímej si, jak vědkyně popisuje zkušenost, kterou nemůže zopakovat."]},"5":{"en":["Naqi and Mina Okpik study the Pattern Jugglers of Turquoise. After a swim only Naqi comes back ashore. For Naqi, the possibility that the sea has retained her sister makes every later dive personal.","Watch who asks permission and who is in a position to refuse it."],"cs":["Naqi a Mina Okpikovy studují Přetvářeče na planetě Turquoise. Z jednoho ponoru se vrátí na břeh jen Naqi. Možnost, že moře uchovalo její sestru, dává pro Naqi každému dalšímu ponoru osobní význam.","Sleduj, kdo žádá o svolení a kdo je vůbec může odmítnout."]},"6":{"en":["The passengers of Voice of Evening ask to study the sea. They want access to the Moat, where local scientists can work on isolated Juggler samples. Once ashore, the visitors turn a request for cooperation into a seizure of the station.","Keep the sea’s own interests in view as the human plans unfold."],"cs":["Cestující z lodi Voice of Evening žádají o možnost prozkoumat moře. Chtějí na stanici, kde mohou místní vědci odděleně studovat vzorky Přetvářečů. Po příjezdu promění žádost o spolupráci v násilné obsazení pracoviště.","Vedle lidských plánů sleduj také zájmy samotného moře."]}},"relations":{"blocks":[{"min":1,"title":{"en":"An old challenge","cs":"Dávná výzva"},"sub":{"en":"Roland knows exactly how hard it is for his old friend to leave a puzzle unanswered.","cs":"Roland ví, jak těžké je pro jeho dávného přítele nechat hádanku bez odpovědi."},"chain":[{"id":"childe"},{"arrow":{"en":"invites","cs":"zve na výpravu"}},{"id":"swift"}]},{"min":4,"title":{"en":"Sisters at sea","cs":"Sestry na moři"},"sub":{"en":"For the sisters the ocean is both a place to work and the only witness to what happened on their dive.","cs":"Pro obě sestry je oceán pracovištěm a také jediným svědkem toho, co se při jejich ponoru stalo."},"chain":[{"id":"naqi"},{"arrow":{"en":"dives with","cs":"potápí se společně s"}},{"id":"mina"}]}]},"loreExtra":[{"ic":"book","title":{"en":"Where to begin","cs":"Kde začít"},"text":{"en":"Start the Inhibitor Sequence with Revelation Space, then read Redemption Ark, Absolution Gap and Inhibitor Phase. Chasm City stands on its own. Read it after Revelation Space if you want to explore Yellowstone before continuing with Redemption Ark.","cs":"Cyklus o Zmarech otevři Odhaleným vesmírem. Následují Archa, Údolí vykoupení a Čas vlků. Kaldera stojí samostatně. Pokud se chceš před Archou podívat na Žlutozemi zblízka, sáhni po ní po Odhaleném vesmíru."}},{"ic":"eye","title":{"en":"The Dreyfus investigations","cs":"Dreyfusovy případy"},"text":{"en":"For a detective’s way into the setting, start with Aurora Rising, originally published as The Prefect. Elysium Fire and Machine Vendetta follow the same officers. Their cases take place earlier in Yellowstone’s history.","cs":"Detektivní cestu do tohoto světa nabízí Prefekt, v originále The Prefect a v novějších vydáních Aurora Rising. Případy stejných vyšetřovatelů pokračují romány Požár v Elysiu a Mechanická vendeta. Odehrávají se v dřívějších dějinách Žlutozemě."}},{"ic":"scroll","title":{"en":"Reading the short fiction","cs":"Jak číst krátké prózy"},"text":{"en":"Diamond Dogs, Turquoise Days pairs two novellas. Galactic North has eight stories. Its title story reaches into the far future, so save it until after the novels if you want to discover that future there first.","cs":"Diamond Dogs, Turquoise Days obsahuje dvě novely. V Galactic North je osm povídek. Titulní Galaktický sever sahá do daleké budoucnosti. Chceš-li ji nejprve poznat v románech, nech si povídku až po nich."}},{"ic":"book","title":{"en":"The Revelation Space Collection (2025)","cs":"The Revelation Space Collection (2025)"},"text":{"en":"The two-volume edition gathers both earlier collections and five further stories. In Volume 2 look for Monkey Suit, The Last Log of the Lachrimosa, Night Passage, Open and Shut and Plague Music. Open and Shut is a short Dreyfus case that fits between Aurora Rising and Elysium Fire.","cs":"Dvousvazkové vydání spojuje obě starší sbírky a pět dalších povídek. Ve druhém svazku najdeš Monkey Suit, The Last Log of the Lachrimosa, Night Passage, Open and Shut a Plague Music. Krátký Dreyfusův případ Open and Shut patří mezi Prefekta a Požár v Elysiu."}},{"min":2,"title":{"en":"Blood Spire","cs":"Krvavá věž"},"text":{"en":"A tower of chambers on Golgotha. Passing a threshold commits the visitor to the puzzle on the other side.","cs":"Věž složená z komnat na Golgotě. Překročením prahu se návštěvník zaváže vyřešit úlohu na druhé straně."},"ic":"book"},{"min":4,"title":{"en":"Pattern Jugglers","cs":"Přetvářeči"},"text":{"en":"Organisms in the ocean of Turquoise can retain a pattern of a swimmer’s mind. The shore is a less definite boundary than it appears.","cs":"Organismy v oceánu na planetě Turquoise mohou uchovat otisk plavcovy mysli. Hranice mezi vodou a souší proto není tak jednoznačná, jak vypadá."},"ic":"book"}],"timeline":[[{"en":"Before the expedition","cs":"Před výpravou"},{"en":"Chasm City","cs":"Kaldera"},{"en":"Swift and Childe renew a rivalry that began with the games of their youth.","cs":"Swift a Childe se vracejí k soupeření, které začalo hrami v mládí."},1],[{"en":"Years before the visitors","cs":"Několik let před návštěvou lodi"},{"en":"The dive","cs":"Ponor"},{"en":"Naqi and Mina go into the sea together. Naqi is the one who has to live ashore afterwards.","cs":"Naqi s Minou se společně ponoří do moře. Na souši pak musí žít sama Naqi."},4],["2541",{"en":"Turquoise","cs":"Turquoise"},{"en":"Voice of Evening arrives at a world with a memory of its own.","cs":"Voice of Evening připluje ke světu, který má vlastní paměť."},5]],"map":{"title":{"en":"Diamond Dogs, Turquoise Days · locations","cs":"Diamond Dogs, Turquoise Days · místa děje"},"labelsOnPins":true,"route":[[21,31,1],[67,19,2],[67,19,3],[79,62,4],[34,73,5],[79,62,6]]}};
+  var VOLUMES = [{"order":1,"badge":"I","file":"revelation-space.html","short":{"en":"Revelation Space","cs":"Odhalený vesmír"},"current":false},{"order":2,"badge":"II","file":"redemption-ark.html","short":{"en":"Redemption Ark","cs":"Archa"},"current":false},{"order":3,"badge":"III","file":"absolution-gap.html","short":{"en":"Absolution Gap","cs":"Údolí vykoupení"},"current":false},{"order":4,"badge":"IV","file":"inhibitor-phase.html","short":{"en":"Inhibitor Phase","cs":"Čas vlků"},"current":false},{"order":5,"badge":"◇","file":"chasm-city.html","short":{"en":"Chasm City","cs":"Kaldera"},"current":false},{"order":6,"badge":"D1","file":"aurora-rising.html","short":{"en":"Aurora Rising","cs":"Prefekt"},"current":false},{"order":7,"badge":"D2","file":"elysium-fire.html","short":{"en":"Elysium Fire","cs":"Požár v Elysiu"},"current":false},{"order":8,"badge":"D3","file":"machine-vendetta.html","short":{"en":"Machine Vendetta","cs":"Mechanická vendeta"},"current":false},{"order":9,"badge":"S1","file":"diamond-dogs-turquoise-days.html","short":{"en":"Diamond Dogs, Turquoise Days","cs":"Diamond Dogs, Turquoise Days"},"current":true},{"order":10,"badge":"S2","file":"galactic-north.html","short":{"en":"Galactic North","cs":"Galactic North"},"current":false}];            // the book switcher (all volumes; current flagged)
+  var VOL = BOOK.meta.vol;                    // which volume this is (1/2/3)
+  var ILLUS=BOOK.ILLUS, SCENES=BOOK.SCENES, PLACES=BOOK.PLACES, CH=BOOK.CH, KIDSUM=BOOK.KIDSUM, KIDINTRO=BOOK.KIDINTRO;
+  var PORTRAITS = {};
+  function hasPortrait(id){var u=PORTRAITS[id];return !!(u&&u.slice(0,5)==='data:');}
+  function imgPortrait(id,alt){return hasPortrait(id)?'<img src="'+PORTRAITS[id]+'" alt="'+esc(alt||'')+'" loading="lazy">':null;}
+  // ===== painted chapter scenes (inlined at build time from Midjourney) =====
+  function hasScene(n){var u=SCENES[n];return !!(u&&u.slice(0,5)==='data:');}
+  function illusFigure(gi){
+    if(!hasScene(gi)) return '';
+    var il=ILLUS[gi]; var cap=il?t(il.cap):'';
+    var capHtml=cap?'<figcaption><b>'+esc(T('key_moment'))+'</b> '+esc(cap)+'</figcaption>':'';
+    return '<figure class="illus"><img src="'+SCENES[gi]+'" alt="'+esc(T('illus_alt'))+'" loading="lazy">'+capHtml+'</figure>';
+  }
+
+  // ===== data: places (order = the route) =====
+  PLACES.forEach(function(p,i){ p.seq=i+1; }); // stop numbers, in reading order
+
+  // ===== data: characters =====
+  var CHARMAP={}; CAST.forEach(function(c){CHARMAP[c.id]=c;});
+
+  // ===== Character diary: what they went through, by chapter (gi) + a question to ponder =====
+
+  // ===== data: World (lore) =====
+  var RACES = [], TL = [], LORE = [];
+
+  // ===== data: chapters =====
+  // Book structure comes from the shared VOLBOOKS; gi = cumulative chapter index within this volume.
+  var VBOOKS = VOLBOOKS[VOL] || [];
+  var BOOKLABEL={}; VBOOKS.forEach(function(d,i){ BOOKLABEL[i+1]=d.label; });
+  (function(){ var off={}, acc=0; VBOOKS.forEach(function(d,i){ off[i+1]=acc; acc+=d.count; });
+    CH.forEach(function(c){ c.gi = (off[c.book]||0) + c.n; }); })();
+  var GIMETA={}; CH.forEach(function(c){ GIMETA[c.gi]={lab:(BOOKLABEL[c.book]||c.book)+'·'+c.n, title:c.title}; });
+  // saga-wide label for any (vol, gi) — used by the cross-volume character diary
+  function sagaLabel(vol, gi){ var bs=VOLBOOKS[vol]||[], acc=0; for(var i=0;i<bs.length;i++){ if(gi<=acc+bs[i].count) return bs[i].label+'·'+(gi-acc); acc+=bs[i].count; } return String(gi); }
+
+  // ===== Kids' chapter recap "What happened in this chapter" (after reading) =====
+
+  // ===== state =====
+  var KEY=BOOK.meta.key, PREFS_KEY="revelation_space_preferences";
+  var state={mode:'tata', theme:null, lang:'en', read:{}};
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)), prefs=JSON.parse(localStorage.getItem(PREFS_KEY));
+    if(s && s.read) state.read=s.read;
+    prefs=prefs||s;
+    if(prefs){
+      if(prefs.mode==='tata'||prefs.mode==='kluci') state.mode=prefs.mode;
+      if(prefs.theme==='light'||prefs.theme==='dark') state.theme=prefs.theme;
+      if(prefs.lang==='en'||prefs.lang==='cs') state.lang=prefs.lang;
+    }
+  }catch(e){}
+  // A fragment carries settings between file:// pages where storage may be isolated.
+  var carried=new URLSearchParams(location.hash.slice(1));
+  if(carried.get('prefs')==='1'){
+    var mode=carried.get('mode'), theme=carried.get('theme'), lang=carried.get('lang');
+    if(mode==='tata'||mode==='kluci') state.mode=mode;
+    if(theme==='light'||theme==='dark'||theme==='system') state.theme=theme==='system'?null:theme;
+    if(lang==='en'||lang==='cs') state.lang=lang;
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  }
+  function save(){
+    try{localStorage.setItem(PREFS_KEY,JSON.stringify({mode:state.mode,theme:state.theme,lang:state.lang}));
+      localStorage.setItem(KEY,JSON.stringify({read:state.read}));}catch(e){}
+    buildVolSwitch();
+  }
+  function reachedGi(){var m=0; for(var k in state.read){if(state.read[k]&&+k>m)m=+k;} return m;}
+  function readCount(){var n=0; for(var k in state.read){if(state.read[k])n++;} return n;}
+
+  var $=function(s,r){return (r||document).querySelector(s);};
+  function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  // ===== i18n: UI dictionary + helpers =====
+  // t(v): translates a data field ({en,cs} map; a plain string/array passes through — for gradual migration)
+  // T(key): translates a UI string from the UI dictionary
+  var UI = {
+    en: {
+      brand_title:"Revelation Space",
+      brand_sub:"A reader’s guide to Alastair Reynolds",
+      mode_parent:"Guide", mode_kids:"Reader",
+      spoiler_title:"Spoiler alert!",
+      spoiler_text:"Guide mode can reveal events you haven’t read yet. Switch to Reader to hide spoilers.",
+      theme_to_light:"Switch to light theme", theme_to_dark:"Switch to dark theme",
+      lang_switch:"Switch to Czech",
+      journey:"Saga", chapters_of:"movements",
+      guide_home:"Book Guide", volumes:"Books",
+      tab_map:"Map", tab_chapters:"Movements", tab_characters:"Characters", tab_world:"World",
+      map_title:"Atlas of Revelation Space", map_current:"This volume", map_earlier:"Earlier volumes",
+      map_hint:"Drag to pan. Select a numbered stop to explore it.",
+      zoom_in:"Zoom in", zoom_out:"Zoom out", zoom_reset:"Frame the route", zoom_world:"Show whole atlas",
+      subseg_gallery:"Gallery", subseg_relations:"Relations",
+      world_intro:"Reading order, places and ideas from this book. In Reader mode, notes about the plot open as you read.",
+      info_summary:"How it works · about the names",
+      info_modes:"<b>Two modes.</b> <i>Guide</i> = full spoiler notes (summary, what to watch for, questions, an intensity meter). <i>Reader</i> = no spoilers: only what you have already read, plus recaps and quizzes. The series is adult fiction; the intensity meter warns about the darkest scenes.",
+      info_unlock:"<b>Unlocking.</b> Mark a movement as read to update the map and unlock characters and places. Progress is saved in your browser.",
+      info_names:"\u003cb>Reading alongside the book.\u003c/b> Each novel has six movements. Mark one as read when you reach its scene. The badges follow each series separately. The diamond marks Chasm City and S marks the short fiction.",
+      footer:"An unofficial reading companion to the fiction of Alastair Reynolds",
+      here_label:"You are here", strip_empty:"The tale has not set out yet — stops appear here once you have read a movement.", stop_word:"Stop", place_locked:"The story has not reached this place yet — read on to unlock it.", place_empty:"Tap a stop below the map and it will carry you there.", fear_label:"Intensity",
+      charhint_kids:"Characters unlock as you meet them in the story. Tap one to learn more.",
+      charhint_parent:"An overview of the characters (Guide mode shows them all). Tap one for detail.",
+      h_story_so_far:"The story so far", char_locked_arc:"We do not know this character well yet — keep reading and their story will fill in here.",
+      talk_label:"To talk about:", say_label:"Say:", close:"Close", artifact_name:"Artefact",
+      world_races:"People and societies", world_history:"History", world_chronology:"Reading timeline",
+      relhint_kids:"How the characters connect. Whatever you have not read yet stays veiled.",
+      relhint_parent:"How the characters connect (Guide mode shows everything).",
+      read_q:"Read?", read_done:"Read",
+      h_summary:"Summary", h_focus:"What to look out for", h_questions:"Questions to think about", h_words:"Words & names",
+      h_prev:"Previously", h_before_start:"Before we set out", h_whats_next:"What’s coming", h_what_happened:"What happened in this movement", h_quiz:"Quiz — do you remember?",
+      locked_chapter:"We have not read this movement yet. Read it first, then come back for the recap and quiz.",
+      unlock_hint:"Once you have read the movement, tap <b>Read</b> and the recap, quiz and new characters unlock.",
+      read_done_msg:"Read! The tale continues.",
+      fear_ok:"all good.", fear_mid:"tense, but nothing graphic.", fear_high:"a dark scene — prepare yourself.",
+      key_moment:"Key moment:", illus_alt:"Illustration for the movement", map_alt:"Atlas of Revelation Space"
+    },
+    cs: {
+      brand_title:"Odhalený vesmír",
+      brand_sub:"Čtenářský průvodce dílem Alastaira Reynoldse",
+      mode_parent:"Průvodce", mode_kids:"Čtenář",
+      spoiler_title:"Pozor na spoilery!",
+      spoiler_text:"Režim Průvodce může prozradit, co se v příběhu stane dál. Pokud se chceš spoilerům vyhnout, přepni do režimu Čtenář.",
+      theme_to_light:"Přepnout na světlý motiv", theme_to_dark:"Přepnout na tmavý motiv",
+      lang_switch:"Přepnout do angličtiny",
+      journey:"Sága", chapters_of:"částí",
+      guide_home:"Čtenářské průvodce", volumes:"Knihy",
+      tab_map:"Mapa", tab_chapters:"Části", tab_characters:"Postavy", tab_world:"Svět",
+      map_title:"Atlas Odhaleného vesmíru", map_current:"Tento svazek", map_earlier:"Předchozí svazky",
+      map_hint:"Tažením posuneš mapu. Výběrem čísla zobrazíš zastávku.",
+      zoom_in:"Přiblížit", zoom_out:"Oddálit", zoom_reset:"Zaměřit cestu", zoom_world:"Zobrazit celý atlas",
+      subseg_gallery:"Galerie", subseg_relations:"Vztahy",
+      world_intro:"Pořadí četby, místa a pojmy z této knihy. V režimu Čtenář se poznámky o ději odkrývají podle postupu v knize.",
+      info_summary:"Jak to funguje · o jménech",
+      info_modes:"<b>Dva režimy.</b> <i>Průvodce</i> = plné poznámky se spoilery (shrnutí, na co se zaměřit, otázky, metr intenzity). <i>Čtenář</i> = bez spoilerů, jen to, co už jsi přečetl, plus rekapitulace a kvízy. Série je určená dospělým; metr intenzity upozorňuje na nejtemnější scény.",
+      info_unlock:"<b>Odemykání.</b> Označením části za přečtenou aktualizuješ mapu a odemkneš postavy a místa. Postup se ukládá v prohlížeči.",
+      info_names:"\u003cb>Při četbě.\u003c/b> Každý román má šest částí. Část označ jako přečtenou, až k příslušné scéně dojdeš. Číslování odpovídá pořadí v jednotlivých cyklech. Kosočtverec označuje Kalderu, písmeno S krátké prózy.",
+      footer:"Neoficiální čtenářský průvodce světem Alastaira Reynoldse",
+      here_label:"Tady jsme", strip_empty:"Příběh ještě nevyrazil — po přečtení části se tu objeví zastávky.", stop_word:"zastávka", place_locked:"Sem příběh ještě nedošel — čti dál a místo se odemkne.", place_empty:"Klikni na zastávku pod mapou a mapa tě k ní zaveze.", fear_label:"Intenzita",
+      charhint_kids:"Postavy se odemykají, jakmile je v příběhu potkáš. Klikni a dozvíš se víc.",
+      charhint_parent:"Přehled postav (v režimu Průvodce vidíš všechny). Klikni pro detail.",
+      h_story_so_far:"Příběh zatím", char_locked_arc:"Tuhle postavu ještě moc neznáme — čti dál a její příběh se tu bude dopisovat.",
+      talk_label:"K zamyšlení:", say_label:"Vyslov:", close:"Zavřít", artifact_name:"Artefakt",
+      world_races:"Lidé a společnosti", world_history:"Dějiny", world_chronology:"Časová osa knihy",
+      relhint_kids:"Jak spolu postavy souvisejí. Co jsi ještě nečetl, zůstává zahalené.",
+      relhint_parent:"Jak spolu postavy souvisejí (v režimu Průvodce vidíš vše).",
+      read_q:"Přečteno?", read_done:"Přečteno",
+      h_summary:"Shrnutí", h_focus:"Na co se zaměřit", h_questions:"Otázky k zamyšlení", h_words:"Slova a jména",
+      h_prev:"Co bylo minule", h_before_start:"Než vyrazíme", h_whats_next:"Co nás čeká", h_what_happened:"Co se v této části stalo", h_quiz:"Kvíz — pamatuješ si?",
+      locked_chapter:"Tuhle část jsme ještě nečetli. Nejdřív si ji přečti a pak se sem vrať pro rekapitulaci a kvíz.",
+      unlock_hint:"Až část přečteš, klikni na <b>Přečteno</b> a odemkne se rekapitulace, kvíz i nové postavy.",
+      read_done_msg:"Přečteno! Příběh pokračuje.",
+      fear_ok:"v pohodě.", fear_mid:"napínavé, ale nic grafického.", fear_high:"temnější scéna — připrav se.",
+      key_moment:"Klíčový moment:", illus_alt:"Ilustrace k části", map_alt:"Atlas Odhaleného vesmíru"
+    }
+  };
+  if(BOOK.ui){ ['en','cs'].forEach(function(L){ if(BOOK.ui[L]){ for(var k in BOOK.ui[L]) UI[L][k]=BOOK.ui[L][k]; } }); } // per-book UI overrides
+  function T(key){ var d=UI[state.lang]||UI.en; return d[key]!=null ? d[key] : (UI.en[key]!=null?UI.en[key]:key); }
+  function t(v){ if(v==null) return ''; if(Array.isArray(v)) return v; if(typeof v!=='object') return v; var L=state.lang; return v[L]!=null ? v[L] : (v.en!=null?v.en:''); }
+
+  // ===== render: progress + map markers =====
+  function updateProgress(){
+    var rc=readCount();
+    $('#chDone').textContent=rc;
+    $('#roadFill').style.width=(CH.length?rc/CH.length*100:0)+'%';
+    var tot=$('#chTotal'); if(tot) tot.textContent=CH.length;
+  }
+
+  function buildRoute(){
+    var rg=reachedGi(), guide=state.mode==='tata', h='', active=false, earlier=false;
+    var route=ROUTES.find(function(leg){return leg.vol===VOL;});
+    var legs=onRegionalMap() ? [{vol:VOL,color:route.color,pts:BOOK.map.route}] : ROUTES;
+    legs.forEach(function(leg){
+      if(leg.vol>VOL) return;
+      var current=leg.vol===VOL;
+      var pts=leg.pts.filter(function(p){return !current || guide || p[2]<=rg;});
+      if(pts.length<2 || pts.every(function(p){return p[0]===pts[0][0] && p[1]===pts[0][1];})) return;
+      var d=pts.map(function(p,i){return (i?'L':'M')+p[0]+','+p[1];}).join(' ');
+      var line='<path d="'+d+'" fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ';
+      if(current){
+        active=true;
+        h+=line+'stroke="#fff0c8" stroke-width="5" opacity=".85"/>';
+        h+=line+'stroke="'+leg.color+'" stroke-width="3" stroke-dasharray="5 4"/>';
+      }else{
+        earlier=true;
+        h+=line+'stroke="#f5e5b8" stroke-width="3.5" opacity=".45"/>';
+        h+=line+'stroke="#4b5141" stroke-width="1.7" stroke-dasharray="1 5" opacity=".8"/>';
+      }
+    });
+    $('#routeSvg').innerHTML=h;
+    var routeName=onRegionalMap() && BOOK.map.routeName;
+    $('#mapActiveKey b').textContent=routeName ? t(routeName) : T('map_current');
+    $('#mapActiveKey').hidden=!active;
+    $('#mapPastKey').hidden=!earlier;
+    if(route) $('#view-mapa').style.setProperty('--route-color',route.color);
+  }
+
+  var selectedStop=null;
+  function selectStop(p){
+    selectedStop=p.id;
+    goToPlace(p);
+    showPlace(p,p.gi<=reachedGi());
+    markSelectedStop();
+  }
+  function stopPoint(p){
+    return onRegionalMap() ? p.region : (p.x==null ? null : [p.x,p.y]);
+  }
+  function markSelectedStop(){
+    document.querySelectorAll('.map-pin, .mchip').forEach(function(b){
+      var selected=b.dataset.stops.split(' ').includes(selectedStop);
+      b.classList.toggle(b.classList.contains('map-pin')?'selected':'sel',selected);
+      b.setAttribute('aria-pressed',String(selected));
+    });
+  }
+  function renderStops(){
+    var rg=reachedGi(), strip=$('#mapstrip'), pins=$('#pinLayer');
+    var list=state.mode==='tata' ? PLACES : PLACES.filter(function(p){return p.gi<=rg;});
+    var current=list.filter(function(p){return p.gi<=rg;}).slice(-1)[0];
+    var selected=list.find(function(p){return p.id===selectedStop;});
+    var groups=new Map();
+    strip.innerHTML='';
+    pins.innerHTML='';
+    if(selected){
+      showPlace(selected,selected.gi<=rg);
+    }else{
+      selectedStop=null;
+      $('#placePanel').className='place-panel empty';
+      $('#placePanel').textContent=T('place_empty');
+    }
+    if(!list.length){
+      strip.appendChild(el('div','strip-empty',esc(T('strip_empty'))));
+      return;
+    }
+    list.forEach(function(p){
+      var c=el('button','mchip'+(p===current?' on':''));
+      c.type='button';
+      c.dataset.stops=p.id;
+      c.innerHTML='<span class="mchip-n">'+p.seq+'</span><small>'+esc(t(p.name))+'</small>'+
+        (p===current?'<span class="mchip-here">'+esc(T('here_label'))+'</span>':'');
+      c.addEventListener('click',function(){selectStop(p);});
+      strip.appendChild(c);
+
+      var point=stopPoint(p);
+      if(!point) return;
+      var key=point.join(',');
+      if(!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(p);
+    });
+    groups.forEach(function(stops){
+      var here=stops.includes(current);
+      var names=stops.map(function(p){return p.seq+' · '+t(p.name);}).join(' / ');
+      var b=el('button','map-pin'+(here?' here':''));
+      b.type='button';
+      var point=stopPoint(stops[0]);
+      b.style.left=point[0]+'%';
+      b.style.top=point[1]+'%';
+      b.dataset.stops=stops.map(function(p){return p.id;}).join(' ');
+      b.textContent=stops.map(function(p){return p.seq;}).join('·');
+      if(onRegionalMap() && BOOK.map.labelsOnPins) b.dataset.label=t(stops[0].name);
+      b.title=(here?T('here_label')+' · ':'')+names;
+      b.setAttribute('aria-label',b.title);
+      b.addEventListener('click',function(){
+        var index=stops.findIndex(function(p){return p.id===selectedStop;});
+        selectStop(index<0 && here?current:stops[(index+1)%stops.length]);
+      });
+      pins.appendChild(b);
+    });
+    markSelectedStop();
+  }
+
+  function showPlace(p, reached){
+    var pan=$('#placePanel'); pan.className='place-panel';
+    var txt = t(state.mode==='kluci' ? p.kid : p.dad);
+    var sub = state.lang==='en' ? (T('stop_word')+' '+p.seq) : (esc(p.en)+' · '+T('stop_word')+' '+p.seq);
+    pan.innerHTML='<div class="place-head"><span class="place-ic">'+icon(p.ic)+'</span>'+
+      '<div><h3>'+esc(t(p.name))+'</h3><span class="en">'+sub+'</span></div></div>'+
+      '<p>'+esc(txt)+'</p>'+
+      (state.mode==='kluci'&&!reached?'<p class="locknote">'+icon('lock')+esc(T('place_locked'))+'</p>':'');
+  }
+
+  // ===== render: chapters =====
+  function flames(n){var h='<span class="lab">'+esc(T('fear_label'))+'</span>'; for(var i=0;i<5;i++){h+=icon('flame','flame'+(i<n?'':' off'));} return h;}
+
+  function renderChapters(){
+    var box=$('#chapters'); box.innerHTML='';
+    var rg=reachedGi();
+    VBOOKS.forEach(function(bkdef,bi){
+      var bk=bi+1;
+      box.appendChild(el('div','booktitle',t(bkdef.title)));
+      CH.filter(function(c){return c.book===bk;}).forEach(function(c){
+        var done=!!state.read[c.gi];
+        var peek = state.mode==='tata' || c.gi<=rg+1;   // kids: see the current + next chapter
+        var full = state.mode==='tata' || done;         // plný obsah (obrázek + shrnutí) až po označení „Přečteno" u TÉTO kapitoly
+        var card=el('div','ch'+(peek?'':' locked'));
+        card.setAttribute('data-gi',c.gi);
+        var head=el('div','ch-head');
+        var disclosure=el('button','ch-disclosure');
+        disclosure.type='button';
+        disclosure.disabled=!peek;
+        disclosure.setAttribute('aria-expanded','false');
+        disclosure.setAttribute('aria-controls','chapter-body-'+c.gi);
+        disclosure.innerHTML='<span class="ch-num">'+((BOOKLABEL[bk]||bk)+'·'+c.n)+'</span>'+
+          '<span class="ch-t"><span class="ch-title">'+esc(t(c.title))+'</span>'+(state.lang==='cs'?'<span class="en">'+esc(c.en)+'</span>':'')+
+          '<span class="fear">'+flames(c.fear)+'</span></span>';
+        var rd=el('button','ch-read'+(done?' done':''), (done?icon('check')+T('read_done'):T('read_q')));
+        rd.type='button';
+        rd.addEventListener('click',function(){state.read[c.gi]=!state.read[c.gi]; save(); rerender();});
+        var car=el('span','caret','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>');
+        disclosure.appendChild(car);
+        head.appendChild(disclosure); head.appendChild(rd);
+        card.appendChild(head);
+        var body=el('div','ch-body');
+        body.id='chapter-body-'+c.gi;
+        body.innerHTML = chapterBody(c, full, peek);
+        card.appendChild(body);
+        disclosure.addEventListener('click',function(){
+          var open=card.classList.toggle('open');
+          disclosure.setAttribute('aria-expanded',String(open));
+        });
+        box.appendChild(card);
+      });
+    });
+  }
+
+  // ===== before reading (Kids mode): a recap + a hook, no spoilers =====
+
+  // small helper: a block with an icon heading (unifies a repeated pattern in the render layer)
+  function blk(ic,title,inner){ return '<div class="block"><h4>'+icon(ic)+esc(title)+'</h4>'+inner+'</div>'; }
+
+  function chapterBody(c, full, peek){
+    if(state.mode==='tata'){
+      var summary='<p>'+esc(t(c.sum))+'</p>';
+      if(c.detail) summary+='<p>'+esc(t(c.detail))+'</p>';
+      var h=illusFigure(c.gi)+blk('star',T('h_summary'),summary);
+      h+=blk('star',T('h_focus'),'<ul class="bullets">'+t(c.focus).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>');
+      if(c.q)h+=blk('star',T('h_questions'),'<ul class="bullets q-list">'+t(c.q).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>');
+      if(c.words)h+=blk('star',T('h_words'),'<div class="words">'+t(c.words).map(function(w){return '<span class="word"><b>'+esc(w[0])+'</b> — <span>'+esc(w[1])+'</span></span>';}).join('')+'</div>');
+      h+='<div class="block"><div class="fearnote">'+ (c.fearnote?esc(t(c.fearnote)):esc(T('fear_label'))+' '+c.fear+'/5 — '+esc(T(c.fear<=1?'fear_ok':c.fear<=3?'fear_mid':'fear_high'))) +'</div></div>';
+      return h;
+    }
+    // KIDS
+    if(!peek){ return '<p class="locknote">'+icon('lock')+esc(T('locked_chapter'))+'</p>'; }
+    if(!full){
+      var intro=(c.gi===1 || state.read[c.gi-1]) && t(KIDINTRO[c.gi]);
+      var kb='<div class="kidbox">';
+      if(intro){
+        kb+=blk('scroll',T(c.gi===1?'h_before_start':'h_prev'),'<p class="kidrecap">'+esc(intro[0])+'</p>')+
+            blk('star',T('h_whats_next'),'<p class="kidrecap">'+esc(intro[1])+'</p>');
+      } else { kb+='<p class="teaser">'+esc(t(c.teaser))+'</p>'; }
+      kb+='</div>';
+      return kb+'<p class="locknote">'+icon('lock')+T('unlock_hint')+'</p>';
+    }
+    var k=illusFigure(c.gi);
+    var ks=t(KIDSUM[c.gi]);
+    if(ks && c.detail) ks=ks.concat(t(c.detail));
+    if(ks) k+=blk('scroll',T('h_what_happened'),ks.map(function(pp){return '<p class="kidrecap">'+esc(pp)+'</p>';}).join(''));
+    if(c.quiz){ k+=quizHtml(c); }
+    else{ k+='<p class="locknote">'+icon('check')+esc(T('read_done_msg'))+'</p>'; }
+    return k;
+  }
+
+  function quizHtml(c){
+    var h='<div class="quiz"><h4 class="block">'+icon('star')+' '+esc(T('h_quiz'))+'</h4>';
+    t(c.quiz).forEach(function(q,qi){
+      h+='<div class="qq" data-q="'+qi+'"><div class="qtext">'+esc(q[0])+'</div><div class="opts">';
+      q[1].forEach(function(opt,oi){ h+='<button class="opt" data-c="'+c.gi+'" data-qi="'+qi+'" data-oi="'+oi+'" data-ok="'+(oi===q[2]?1:0)+'">'+esc(opt)+'</button>'; });
+      h+='</div></div>';
+    });
+    return h+'</div>';
+  }
+
+  // quiz click delegation
+  document.addEventListener('click',function(ev){
+    var o=ev.target.closest('.opt'); if(!o||o.disabled)return;
+    var wrap=o.closest('.qq'); var btns=wrap.querySelectorAll('.opt');
+    btns.forEach(function(b){b.disabled=true; if(b.getAttribute('data-ok')==='1')b.classList.add('correct');});
+    if(o.getAttribute('data-ok')!=='1')o.classList.add('wrong');
+  });
+
+  // ===== render: characters =====
+  // A character shows once introduced (intro.vol <= this volume). Heroes from earlier volumes are
+  // unlocked from the start (with their earlier diary); newcomers unlock as you read this volume.
+  function charUnlocked(c){ return state.mode==='tata' || c.intro.vol<VOL || (c.intro.vol===VOL && c.intro.gi<=reachedGi()); }
+  function charName(ch, short){ return t((BOOK.castNames && BOOK.castNames[ch.id]) || (short && ch.short) || ch.name); }
+  function renderChars(){
+    $('#charHint').textContent = T(state.mode==='kluci' ? 'charhint_kids' : 'charhint_parent');
+    var grid=$('#charGrid'); grid.innerHTML='';
+    CAST.filter(function(c){return c.intro.vol<=VOL;}).forEach(function(ch){
+      var unlocked = charUnlocked(ch);
+      var card=el('div','char r-'+ch.race+(unlocked?'':' locked'));
+      var frame;
+      if(!unlocked){ frame='<div class="pframe fallback">'+icon('lock')+'</div>'; }
+      else { var im=imgPortrait(ch.id,charName(ch));
+        frame = im ? '<div class="pframe">'+im+'</div>'
+                   : '<div class="pframe fallback">'+icon(ch.ic)+'</div>'; }
+      card.innerHTML=frame+
+        '<h4>'+(unlocked?esc(charName(ch)):'? ? ?')+'</h4><div class="race">'+esc(t(ch.rlab))+'</div>';
+      if(unlocked){ card.setAttribute('tabindex','0'); card.setAttribute('role','button');
+        card.addEventListener('click',function(){ toggleChar(ch, card); });
+        card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleChar(ch, card); } }); }
+      grid.appendChild(card);
+    });
+  }
+  function arcHtml(ch){
+    var a=ch.arc; if(!a) return '';
+    var isDad=state.mode==='tata', rg=reachedGi();
+    // earlier volumes show in full; the current volume reveals up to where you've read; later volumes stay hidden
+    var beats=(a.beats||[]).filter(function(b){ return b.vol<VOL || (b.vol===VOL && (isDad || b.gi<=rg)); });
+    beats.sort(function(x,y){ return x.vol-y.vol || x.gi-y.gi; });
+    var h='';
+    if(beats.length){
+      h+='<div class="arc"><h4>'+icon('scroll')+esc(T('h_story_so_far'))+'</h4><ul class="timeline arc-tl">'+
+        beats.map(function(b){ var ti=(b.vol===VOL&&GIMETA[b.gi])?GIMETA[b.gi].title:null; var lab=sagaLabel(b.vol,b.gi)+(ti?' · '+t(ti):''); return '<li><span class="tage">'+esc(lab)+'</span>'+esc(t(b.text))+'</li>'; }).join('')+'</ul></div>';
+    } else {
+      h+='<p class="locknote">'+icon('lock')+esc(T('char_locked_arc'))+'</p>';
+    }
+    if(a.ahead) h+='<div class="ahead">'+icon('star')+'<span><b>'+esc(T('talk_label'))+'</b> '+esc(t(a.ahead))+'</span></div>';
+    return h;
+  }
+  var openCharId=null;
+  function toggleChar(ch, card){
+    var ex=$('#charDetail'); if(ex){ex.remove();}
+    if(openCharId===ch.id){ openCharId=null; return; }
+    openCharId=ch.id;
+    var d=el('div','char-detail'); d.id='charDetail';
+    var txt = t(state.mode==='kluci'? ch.kid : ch.dad);
+    var im=imgPortrait(ch.id,charName(ch));
+    var visual = im ? '<div class="cd-pimg">'+im+'</div>'
+                    : '<div class="medallion">'+icon(ch.ic)+'</div>';
+    var say=t(ch.say);
+    d.innerHTML='<div class="cd r-'+ch.race+'">'+visual+
+      '<div class="cdbody"><h3>'+esc(charName(ch))+'</h3><div class="en">'+(state.lang==='en'?'':esc(ch.en)+' · ')+esc(t(ch.rlab))+'</div>'+
+      (say&&say!=='—'?'<div class="say">'+esc(T('say_label'))+' <b>'+esc(say)+'</b></div>':'')+
+      '<p>'+esc(txt)+'</p>'+arcHtml(ch)+'</div>'+
+      '<button class="close" aria-label="'+esc(T('close'))+'">✕</button></div>';
+    card.after(d);
+    $('.close',d).addEventListener('click',function(e){e.stopPropagation(); d.remove(); openCharId=null;});
+    d.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  // ===== map: pan & zoom =====
+  // Zoom by re-laying-out the map at a wider CSS width, so the browser re-samples the hi-res source
+  // sharply — NOT transform:scale(), which only stretches a base-size GPU texture (blurry). Pan = translate.
+  var scale=1,minS=1,maxS=5,tx=0,ty=0;
+  var stage=$('#mapStage'), vp=$('#mapVp');
+  var mapImg=$('#mapImg'), mapSrcEn=mapImg.getAttribute('src');
+  var showingWorld=false;
+  function onRegionalMap(){return BOOK.map && !showingWorld;}
+  function updateMapImage(){
+    var world=BOOK.map && showingWorld;
+    var en=world ? mapImg.dataset.worldEn : mapSrcEn;
+    var cs=world ? mapImg.dataset.worldCs : mapImg.dataset.srcCs;
+    var src=(state.lang==='cs' && cs) || en;
+    var title=onRegionalMap() ? t(BOOK.map.title) : T('map_title');
+    if(mapImg.getAttribute('src')!==src) mapImg.setAttribute('src',src);
+    mapImg.alt=onRegionalMap() ? title : T('map_alt');
+    vp.classList.toggle('regional',Boolean(onRegionalMap()));
+    $('.map-heading h2').textContent=title;
+  }
+  function setMapView(world){
+    if(showingWorld===world) return;
+    showingWorld=world;
+    updateMapImage();
+    buildRoute();
+    renderStops();
+  }
+  function applyLayout(){stage.style.width=(vp.clientWidth*scale)+'px';}
+  function boundAxis(offset, viewport, content){
+    return content<=viewport ? (viewport-content)/2 : Math.max(viewport-content,Math.min(0,offset));
+  }
+  function applyT(){
+    tx=boundAxis(tx,vp.clientWidth,stage.offsetWidth);
+    ty=boundAxis(ty,vp.clientHeight,stage.offsetHeight);
+    stage.style.transform='translate('+tx+'px,'+ty+'px)';
+  }
+  function zoomAt(cx,cy,ns){
+    var sw=stage.offsetWidth, sh=stage.offsetHeight;
+    if(!sw || !sh) return;
+    stage.classList.remove('smooth');
+    var fx=(cx-tx)/sw, fy=(cy-ty)/sh;
+    scale=Math.max(minS,Math.min(maxS,ns));
+    applyLayout();
+    tx=cx-fx*stage.offsetWidth;
+    ty=cy-fy*stage.offsetHeight;
+    applyT();
+  }
+  function frameMap(frame){
+    var w=vp.clientWidth, h=vp.clientHeight;
+    if(!w || !h) return;
+    stage.classList.remove('smooth');
+    var baseHeight=w*3/5;
+    minS=Math.min(1,h/baseHeight);
+    var fit=Math.min(w/((frame.x1-frame.x0)*w),h/((frame.y1-frame.y0)*baseHeight));
+    scale=Math.max(minS,Math.min(maxS,fit*(frame===worldFrame?1:.92)));
+    applyLayout();
+    tx=w/2-(frame.x0+frame.x1)/2*stage.offsetWidth;
+    ty=h/2-(frame.y0+frame.y1)/2*stage.offsetHeight;
+    applyT();
+  }
+  var worldFrame={x0:0,x1:1,y0:0,y1:1};
+  var mapWidth=0,mapHeight=0;
+  function frameJourney(){
+    setMapView(false);
+    vp.classList.remove('overview');
+    frameMap(onRegionalMap() ? worldFrame : BOOK.meta.mapFrame||worldFrame);
+    mapWidth=vp.clientWidth; mapHeight=vp.clientHeight;
+  }
+  function frameWorld(){
+    setMapView(true);
+    vp.classList.add('overview');
+    frameMap(worldFrame);
+    mapWidth=vp.clientWidth; mapHeight=vp.clientHeight;
+  }
+  function resizeMap(){
+    if(!vp.clientWidth) return;
+    if(vp.classList.contains('overview')) frameWorld();
+    else frameJourney();
+  }
+  function goToPlace(p){
+    var point=stopPoint(p);
+    if(!point) return;
+    var oldScale=scale;
+    vp.classList.remove('overview');
+    mapHeight=vp.clientHeight;
+    scale=Math.max(scale,onRegionalMap()?1.6:3.4);
+    stage.classList.toggle('smooth',scale===oldScale);
+    applyLayout();
+    tx=vp.clientWidth/2-point[0]/100*stage.offsetWidth;
+    ty=vp.clientHeight/2-point[1]/100*stage.offsetHeight;
+    applyT();
+  }
+  $('#zin').addEventListener('click',function(){zoomAt(vp.clientWidth/2,vp.clientHeight/2,scale*1.4);});
+  $('#zout').addEventListener('click',function(){zoomAt(vp.clientWidth/2,vp.clientHeight/2,scale/1.4);});
+  $('#zreset').addEventListener('click',frameJourney);
+  $('#zworld').addEventListener('click',frameWorld);
+  vp.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var r=vp.getBoundingClientRect();
+    zoomAt(e.clientX-r.left,e.clientY-r.top,scale*(e.deltaY<0?1.15:0.87));
+  },{passive:false});
+
+  var lx=0,ly=0,pid=null;
+  vp.addEventListener('pointerdown',function(e){
+    if(pid!==null || e.button!==0 || e.target.closest('button')) return;
+    lx=e.clientX; ly=e.clientY; pid=e.pointerId;
+    vp.setPointerCapture(pid);
+    vp.classList.add('grabbing');
+    stage.classList.remove('smooth');
+  });
+  vp.addEventListener('pointermove',function(e){
+    if(e.pointerId!==pid) return;
+    tx+=e.clientX-lx; ty+=e.clientY-ly;
+    lx=e.clientX; ly=e.clientY;
+    applyT();
+  });
+  vp.addEventListener('lostpointercapture',function(e){
+    if(e.pointerId!==pid) return;
+    pid=null;
+    vp.classList.remove('grabbing');
+  });
+  window.addEventListener('resize',resizeMap);
+
+  // ===== toggles =====
+  $('#modeswitch').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
+    state.mode=b.getAttribute('data-mode'); save(); syncMode(); rerender();});
+
+  // light/dark theme — manual toggle; with no choice it follows the system (prefers-color-scheme)
+  function effectiveTheme(){ return state.theme || (window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); }
+  function applyTheme(){
+    var root=document.documentElement;
+    if(state.theme) root.setAttribute('data-theme',state.theme); else root.removeAttribute('data-theme');
+    var btn=$('#themeToggle'); if(!btn) return;
+    var eff=effectiveTheme();
+    btn.innerHTML=icon(eff==='dark'?'sun':'moon');
+    var lab = eff==='dark' ? T('theme_to_light') : T('theme_to_dark');
+    btn.setAttribute('aria-label', lab); btn.title = lab;
+  }
+  $('#themeToggle').addEventListener('click',function(){ state.theme=effectiveTheme()==='dark'?'light':'dark'; save(); applyTheme(); });
+
+  // language — flag selector (data-driven; add a language by extending LANGS). Inline SVG flags so they render everywhere (incl. Windows, where emoji flags don't).
+  var LANGS=[
+    {code:'en', label:'English', flag:'<svg viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3.5"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>'},
+    {code:'cs', label:'Čeština', flag:'<svg viewBox="0 0 3 2" preserveAspectRatio="none"><rect width="3" height="2" fill="#fff"/><rect y="1" width="3" height="1" fill="#d7141a"/><path d="M0,0 L1.5,1 L0,2 Z" fill="#11457e"/></svg>'}
+  ];
+  function buildLangSel(){
+    var box=$('#langsel'); if(!box) return;
+    box.innerHTML=LANGS.map(function(l){ return '<button class="flagbtn" type="button" data-lang="'+l.code+'" title="'+esc(l.label)+'" aria-label="'+esc(l.label)+'">'+l.flag+'</button>'; }).join('');
+    box.addEventListener('click',function(e){ var b=e.target.closest('.flagbtn'); if(!b)return; state.lang=b.getAttribute('data-lang'); save(); applyLang(); rerender(); });
+  }
+  function roman(n){ return ['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n); }
+  var volPicker=$('#volpicker'), volToggle=$('#voltoggle');
+  volToggle.addEventListener('click',function(){
+    volToggle.setAttribute('aria-expanded',volToggle.getAttribute('aria-expanded')==='false');
+  });
+  volPicker.addEventListener('keydown',function(e){
+    if(e.key!=='Escape' || volToggle.getAttribute('aria-expanded')!=='true' || !volToggle.offsetWidth) return;
+    volToggle.setAttribute('aria-expanded','false');
+    volToggle.focus();
+  });
+  function buildVolSwitch(){
+    if(VOLUMES.length<2) return;
+    var box=$('#volswitch');
+    var current=VOLUMES.find(function(v){return v.current;});
+    $('#volnumber').textContent=current.badge || roman(current.order);
+    $('#voltitle').textContent=t(current.short);
+    box.setAttribute('aria-label',T('volumes'));
+    var fragment='#prefs=1&mode='+encodeURIComponent(state.mode)+'&theme='+encodeURIComponent(state.theme||'system')+'&lang='+encodeURIComponent(state.lang);
+    box.innerHTML=VOLUMES.map(function(v){
+      var inner='<span class="voln">'+esc(v.badge || roman(v.order))+'</span><span>'+esc(t(v.short))+'</span>';
+      return v.current ? '<span class="vol on" aria-current="page">'+inner+'</span>'
+                       : '<a class="vol" href="'+esc(v.file+fragment)+'">'+inner+'</a>';
+    }).join('');
+    volPicker.hidden=false;
+  }
+  function applyLang(){
+    document.documentElement.lang = state.lang;
+    document.title = T('brand_title');
+    document.querySelectorAll('[data-i18n]').forEach(function(e){ e.textContent = T(e.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML = T(e.getAttribute('data-i18n-html')); });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(e){ var s=T(e.getAttribute('data-i18n-title')); e.title=s; e.setAttribute('aria-label',s); });
+    document.querySelectorAll('#langsel .flagbtn').forEach(function(b){ var on=b.getAttribute('data-lang')===state.lang; b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    var pp=$('#placePanel'); if(pp && pp.classList.contains('empty')) pp.textContent=T('place_empty');
+    updateMapImage();
+    buildVolSwitch();
+    applyTheme();
+  }
+  function syncMode(){
+    $('#spoilerWarning').hidden=state.mode!=='tata';
+    Array.prototype.forEach.call($('#modeswitch').children,function(b){b.classList.toggle('on',b.getAttribute('data-mode')===state.mode);});
+  }
+  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
+    var v=b.getAttribute('data-view');
+    Array.prototype.forEach.call($('#tabs').children,function(x){x.classList.toggle('on',x===b); x.setAttribute('aria-selected', x===b?'true':'false');});
+    ['mapa','kapitoly','postavy','svet'].forEach(function(id){$('#view-'+id).classList.toggle('on',id===v);});
+    if(v==='mapa' && (mapWidth!==vp.clientWidth || mapHeight!==vp.clientHeight)) resizeMap();
+  });
+  $('#subseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
+    var s=b.getAttribute('data-sub');
+    Array.prototype.forEach.call($('#subseg').children,function(x){x.classList.toggle('on',x===b);});
+    $('#sub-galerie').hidden=(s!=='galerie'); $('#sub-vztahy').hidden=(s!=='vztahy');
+  });
+
+  // ===== render: World =====
+  function renderWorld(){
+    // Reader mode reveals lore and the saga timeline only after the relevant reading threshold.
+    var isDad=state.mode==='tata', rg=reachedGi();
+    function revealed(entry){
+      var vol=entry.vol||VOL;
+      return vol<=VOL && (isDad || vol<VOL || (entry.min||0)<=rg);
+    }
+    var races=RACES.filter(revealed);
+    var timeline=(BOOK.timeline||TL).filter(function(row){
+      return isDad || rg>=(row[3] || 1);
+    });
+    var h='<div class="lore-grid">';
+    LORE.concat(BOOK.loreExtra||[]).filter(revealed).forEach(function(l){
+      h+='<div class="lore"><div class="lore-head"><span class="lore-ic">'+icon(l.ic)+'</span><h3>'+esc(t(l.title))+'</h3></div><p>'+esc(t(l.text))+'</p></div>';
+    });
+    if(races.length){
+      h+='<div class="lore wide"><div class="lore-head"><span class="lore-ic">'+icon('elf')+'</span><h3>'+esc(T('world_races'))+'</h3></div><div class="race-list">'+
+        races.map(function(r){return '<div class="race-row r-'+r.ic+'"><div class="medallion">'+icon(r.ic)+'</div><div><b>'+esc(t(r.title))+'</b> — <span>'+esc(t(r.text))+'</span></div></div>';}).join('')+'</div></div>';
+    }
+    if(timeline.length){
+      h+='<div class="lore wide"><div class="lore-head"><span class="lore-ic">'+icon('scroll')+'</span><h3>'+esc(T(BOOK.timeline?'world_chronology':'world_history'))+'</h3></div><ul class="timeline">'+
+        timeline.map(function(tl){return '<li><span class="tage">'+esc(t(tl[0]))+'</span><span class="tt">'+esc(t(tl[1]))+'</span> — '+esc(t(tl[2]))+'</li>';}).join('')+'</ul></div>';
+    }
+    h+='</div>';
+    $('#world').innerHTML=h;
+  }
+
+  // ===== render: Relations =====
+  function relNode(id, role){
+    var isArtifact=id==='artifact';
+    var ch=CHARMAP[id];
+    var unlocked = isArtifact || (ch && charUnlocked(ch));
+    var raceCls = isArtifact?'r-god':(ch?'r-'+ch.race:'');
+    if(!unlocked) return '<div class="node locked"><div class="medallion">'+icon('lock')+'</div><small>?</small></div>';
+    var nm = isArtifact ? T('artifact_name') : charName(ch,true);
+    var im = isArtifact?null:imgPortrait(id,nm);
+    var inner = im||icon(isArtifact?'deck':ch.ic);
+    return '<div class="node '+raceCls+'"><div class="medallion'+(im?' pm':'')+'">'+inner+'</div><small>'+esc(nm)+(role?'<br>'+esc(role):'')+'</small></div>';
+  }
+  function relArrow(label){
+    return '<div class="arrow"><svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h23M19 2l5 4-5 4"/></svg><em>'+esc(label)+'</em></div>';
+  }
+  function renderRelations(){
+    $('#relHint').textContent = T(state.mode==='kluci' ? 'relhint_kids' : 'relhint_parent');
+    var R=BOOK.relations||{}, h='', rg=reachedGi();
+    function visible(item){return state.mode==='tata'||rg>=(typeof item.min==='number' && item.min>=1 && item.min<=CH.length ? item.min : CH.length);}
+    (R.blocks||[]).forEach(function(b){
+      if(!visible(b)) return;
+      h+='<div class="rel-block"><h3>'+esc(t(b.title))+'</h3><p class="rsub">'+esc(t(b.sub))+'</p><div class="chain">'+
+        (b.chain||[]).map(function(s){ return s.id!=null ? relNode(s.id, s.role?t(s.role):'') : relArrow(t(s.arrow)); }).join('')+'</div></div>';
+    });
+    if(R.ensemble && visible(R.ensemble)){ var e=R.ensemble;
+      h+='<div class="rel-block"><h3>'+esc(t(e.title))+'</h3><p class="rsub">'+esc(t(e.sub))+'</p><div class="nine">'+
+        (e.ids||[]).map(function(id){return relNode(id, t(CHARMAP[id].rlab));}).join('')+'</div><p class="ninecap">'+esc(t(e.cap))+'</p></div>';
+    }
+    $('#relations').innerHTML=h;
+  }
+
+  function rerender(){ updateProgress(); buildRoute(); renderStops(); renderChapters(); renderChars(); renderRelations(); renderWorld(); }
+
+  // ===== init =====
+  function init(){
+    save(); buildLangSel(); applyLang(); syncMode(); // language + theme + mode; content goes through rerender()
+    resizeMap(); rerender();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

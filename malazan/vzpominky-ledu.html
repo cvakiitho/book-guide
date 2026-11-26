@@ -166,6 +166,9 @@
     min-width:22px; height:22px; padding:0 4px; border:1px solid #ffedc8; border-radius:20px;
     background:#263d3c; color:#fff3d8; box-shadow:0 1px 5px #131d1b99; font:700 10px var(--ui);
     font-variant-numeric:tabular-nums; cursor:pointer}
+  .map-pin[data-label]::after{content:attr(data-label);position:absolute;top:calc(100% + 5px);
+    width:max-content;max-width:clamp(76px,15vw,160px);padding:2px 5px;border-radius:4px;
+    color:#fcf1d6;background:#10202de8;font:600 clamp(10px,1.2vw,15px)/1.2 var(--ui);text-align:center}
   .map-pin.here,.map-pin:hover,.map-pin:focus-visible{z-index:2; background:var(--route-color,#a94336)}
   .map-pin.selected,.map-pin:focus-visible{outline:2px solid #ffedc8; outline-offset:2px}
   @media(max-width:560px){
@@ -2334,7 +2337,7 @@ var BOOK = {
   // ===== Kids' chapter recap "What happened in this chapter" (after reading) =====
 
   // ===== state =====
-  var KEY=BOOK.meta.key, PREFS_KEY='malazan_preferences';
+  var KEY=BOOK.meta.key, PREFS_KEY="malazan_preferences";
   var state={mode:'tata', theme:null, lang:'en', read:{}};
   try{
     var s=JSON.parse(localStorage.getItem(KEY)), prefs=JSON.parse(localStorage.getItem(PREFS_KEY));
@@ -2390,7 +2393,7 @@ var BOOK = {
       info_summary:"How it works · about the names",
       info_modes:"<b>Two modes.</b> <i>Guide</i> = full spoiler notes (summary, what to watch for, questions, an intensity meter). <i>Reader</i> = no spoilers: only what you have already read, plus recaps and quizzes. The series is adult fiction; the intensity meter warns about the darkest scenes.",
       info_unlock:"<b>Unlocking.</b> Mark a movement as read to update the map and unlock characters and places. Progress is saved in your browser.",
-      info_names:"<b>Names.</b> The guide uses names from the selected language’s edition.",
+      info_names:"\u003cb>Names.\u003c/b> The guide uses names from the selected language’s edition.",
       footer:"A fan-made reader’s guide · not affiliated with Steven Erikson or the publishers",
       here_label:"You are here", strip_empty:"The tale has not set out yet — stops appear here once you have read a movement.", stop_word:"Stop", place_locked:"The story has not reached this place yet — read on to unlock it.", place_empty:"Tap a stop below the map and it will carry you there.", fear_label:"Intensity",
       charhint_kids:"Characters unlock as you meet them in the story. Tap one to learn more.",
@@ -2428,7 +2431,7 @@ var BOOK = {
       info_summary:"Jak to funguje · o jménech",
       info_modes:"<b>Dva režimy.</b> <i>Průvodce</i> = plné poznámky se spoilery (shrnutí, na co se zaměřit, otázky, metr intenzity). <i>Čtenář</i> = bez spoilerů, jen to, co už jsi přečetl, plus rekapitulace a kvízy. Série je určená dospělým; metr intenzity upozorňuje na nejtemnější scény.",
       info_unlock:"<b>Odemykání.</b> Označením části za přečtenou aktualizuješ mapu a odemkneš postavy a místa. Postup se ukládá v prohlížeči.",
-      info_names:"<b>Jména.</b> Průvodce používá názvy ze zvoleného jazykového vydání.",
+      info_names:"\u003cb>Jména.\u003c/b> Průvodce používá názvy ze zvoleného jazykového vydání.",
       footer:"Fanouškovský čtenářský průvodce · neoficiální, bez spojení se Stevenem Eriksonem či vydavateli",
       here_label:"Tady jsme", strip_empty:"Příběh ještě nevyrazil — po přečtení části se tu objeví zastávky.", stop_word:"zastávka", place_locked:"Sem příběh ještě nedošel — čti dál a místo se odemkne.", place_empty:"Klikni na zastávku pod mapou a mapa tě k ní zaveze.", fear_label:"Intenzita",
       charhint_kids:"Postavy se odemykají, jakmile je v příběhu potkáš. Klikni a dozvíš se víc.",
@@ -2550,6 +2553,7 @@ var BOOK = {
       b.style.top=point[1]+'%';
       b.dataset.stops=stops.map(function(p){return p.id;}).join(' ');
       b.textContent=stops.map(function(p){return p.seq;}).join('·');
+      if(onRegionalMap() && BOOK.map.labelsOnPins) b.dataset.label=t(stops[0].name);
       b.title=(here?T('here_label')+' · ':'')+names;
       b.setAttribute('aria-label',b.title);
       b.addEventListener('click',function(){
@@ -2634,7 +2638,7 @@ var BOOK = {
     // KIDS
     if(!peek){ return '<p class="locknote">'+icon('lock')+esc(T('locked_chapter'))+'</p>'; }
     if(!full){
-      var intro=t(KIDINTRO[c.gi]);
+      var intro=(c.gi===1 || state.read[c.gi-1]) && t(KIDINTRO[c.gi]);
       var kb='<div class="kidbox">';
       if(intro){
         kb+=blk('scroll',T(c.gi===1?'h_before_start':'h_prev'),'<p class="kidrecap">'+esc(intro[0])+'</p>')+
@@ -2894,12 +2898,12 @@ var BOOK = {
     if(VOLUMES.length<2) return;
     var box=$('#volswitch');
     var current=VOLUMES.find(function(v){return v.current;});
-    $('#volnumber').textContent=roman(current.order);
+    $('#volnumber').textContent=current.badge || roman(current.order);
     $('#voltitle').textContent=t(current.short);
     box.setAttribute('aria-label',T('volumes'));
     var fragment='#prefs=1&mode='+encodeURIComponent(state.mode)+'&theme='+encodeURIComponent(state.theme||'system')+'&lang='+encodeURIComponent(state.lang);
     box.innerHTML=VOLUMES.map(function(v){
-      var inner='<span class="voln">'+esc(roman(v.order))+'</span><span>'+esc(t(v.short))+'</span>';
+      var inner='<span class="voln">'+esc(v.badge || roman(v.order))+'</span><span>'+esc(t(v.short))+'</span>';
       return v.current ? '<span class="vol on" aria-current="page">'+inner+'</span>'
                        : '<a class="vol" href="'+esc(v.file+fragment)+'">'+inner+'</a>';
     }).join('');
@@ -2979,7 +2983,7 @@ var BOOK = {
   function renderRelations(){
     $('#relHint').textContent = T(state.mode==='kluci' ? 'relhint_kids' : 'relhint_parent');
     var R=BOOK.relations||{}, h='', rg=reachedGi();
-    function visible(item){return state.mode==='tata'||rg>=(typeof item.min==='number' && item.min>=1 && item.min<=6 ? item.min : 6);}
+    function visible(item){return state.mode==='tata'||rg>=(typeof item.min==='number' && item.min>=1 && item.min<=CH.length ? item.min : CH.length);}
     (R.blocks||[]).forEach(function(b){
       if(!visible(b)) return;
       h+='<div class="rel-block"><h3>'+esc(t(b.title))+'</h3><p class="rsub">'+esc(t(b.sub))+'</p><div class="chain">'+

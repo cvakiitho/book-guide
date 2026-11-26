@@ -52,7 +52,8 @@ Kontrolu hranic čtenářského postupu a trasy lze spustit z kořene příkazem
 
 ## Struktura
 
-- `engine.template.html` — společné rozhraní, styly, vykreslování, překlady a základní encyklopedická data.
+- `engine.template.html` — společné rozhraní, styly, vykreslování, společné prvky překladu a místa pro vložení dat jednotlivých sérií.
+- `series.json` a `world.js` — popisky Malazu a encyklopedická data pro společný engine.
 - `books/cast.js` — společné postavy a struktura vnitřních knih.
 - `books/routes.js` — barvy tras. Trasy při sestavení vznikají ze souřadnic zastávek v datech svazků.
 - `books/<slug>.js` — šest částí, zastávky, vztahy, shrnutí, kvízy a dvojjazyčné texty konkrétního svazku.
